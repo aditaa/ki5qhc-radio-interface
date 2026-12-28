@@ -1,12 +1,14 @@
 # Where to source A3
 
-**Disclosure:** These are ordinary links. KI5QHC earns no commission or referral credit from them. Any future paid links will be labeled alongside the benefit. You can use any supplier and [download the design for free](../README.md).
+**Referral disclosure** — KI5QHC may receive JLCPCB coupons when a new customer signs up through the referral link and places a first order. All other links are untracked by KI5QHC. You can use any supplier and [download the design for free](../README.md).
 
 **Prototype only.** A3 has not been built or bench-tested. Check the [test record](test.md) before spending money. Start with a small run.
 
 ## Board and surface-mount assembly
 
-Compare [JLCPCB](https://jlcpcb.com/) and [PCBWay](https://www.pcbway.com/) with the same [fabrication files](../order/) and [build settings](build.md). Include setup, parts overages, shipping and taxes in both totals. Divide by the number of assembled boards you expect to use. The supplied BOM and placement file target JLCPCB. Confirm column mapping and part orientation with other shops.
+Optional [JLCPCB referral link](https://jlcpcb.com/?from=XQKWOSGPEHUX) — KI5QHC may earn coupons for signup and first order.
+
+Compare [JLCPCB without referral](https://jlcpcb.com/) and [PCBWay](https://www.pcbway.com/) with the same [fabrication files](../order/) and [build settings](build.md). Include setup, parts overages, shipping and taxes in both totals. Divide by the number of assembled boards you expect to use. The supplied BOM and placement file target JLCPCB. Confirm column mapping and part orientation with other shops.
 
 ## Parts you solder
 
