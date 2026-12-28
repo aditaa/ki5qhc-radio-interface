@@ -1,5 +1,7 @@
 # Building A3
 
+[Compare board shops and find parts](sourcing.md)
+
 ## Factory order
 
 Extract the release archive. Upload order/A3-Gerbers.zip without unpacking the inner ZIP. Quote two layers, 90 x 73 mm, FR4, 1.6 mm, 1 oz, green soldermask, white top legend, lead-free HASL subject to manufacturer review. For assembly add order/A3-BOM.csv and order/A3-CPL.csv. Select top-side SMT only, Economic where available. Through-hole parts including USB-B are excluded.

@@ -6,6 +6,8 @@ Build your own isolated USB audio and push-to-talk interface for 1200-baud AFSK 
 
 **You can order this design from any manufacturer, modify it, share it and sell your own builds under the [share-alike licenses](LICENSE.md).** No purchase from KI5QHC, proprietary firmware or paid download is required. The same board sources, order files, hand parts list and test plan are available to everyone. Commercial chips and manufacturer services remain third-party products.
 
+[Parts, cables and supplier disclosure](docs/sourcing.md)
+
 [Download releases](https://github.com/aditaa/ki5qhc-radio-interface/releases) · [Order your own](docs/build.md) · [Circuit PDF](docs/Circuit.pdf) · [All hand parts](docs/hand.csv) · [Test status](docs/test.md)
 
 ![A3 board, component side, showing solder pads and legend](docs/Top.png)

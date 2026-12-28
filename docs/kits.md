@@ -2,6 +2,8 @@
 
 A3 is an engineering prototype. No kits have shipped. The DIY and assembled versions use the same design and carry the same open licenses. No paid version unlocks different features.
 
+[Source your own parts and cables](sourcing.md)
+
 ## What a kit pays for
 
 - **Build independently** with the [fabrication files](../order/) and [hand BOM](hand.csv). The files are free. Pay your chosen suppliers for manufacture, parts and shipping.
