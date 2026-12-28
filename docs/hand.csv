@@ -1,0 +1,13 @@
+Reference,Quantity per unit,Component,Notes
+J1,1,On Shore USB-B1HSB6,Right angle through-hole USB Type B. Check drawing against USB_B_OST_USB-B1HSxx_Horizontal before ordering
+J2,1,MD-60CV-JVP female 6-pin Mini-DIN panel jack,Off-board solder cups. Wire directly to J2. Confirm actual panel cutout and insulation
+J2 internal leads,4,Short insulated conductors,One per active pin. Use an insulated case and keep RG separate from G
+T1 T2,2,Triad TY-400P 600 ohm audio transformer,1.55 mm holes. Verify dot and winding pairs
+RV1 RV2,2,3296W-1-103LF 10k linear top adjust,Three leads in line 2.54 mm pitch
+U3,1,PC817A DIP-4,7.62 mm row spacing
+JP1 JP2 JP4,3,1x2 vertical 2.54 mm header,One per position
+JP3,1,1x3 vertical 2.54 mm header,Fit only one shunt at a time
+Shunts,4,2.54 mm removable shorting links,Leave JP4 open for receive
+J3 J4,0,Optional service pads,Leave open in standard build
+Housing,1,Insulating enclosure with mounting kit,Builder-supplied for DIY. Four M3 holes. Dry fit first
+External cables,0,USB data and radio-specific cables,User supplied for both kits
