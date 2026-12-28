@@ -1,6 +1,6 @@
 # Where to source A3
 
-**Referral disclosure** — KI5QHC may receive JLCPCB coupons when a new customer signs up through the referral link and places a first order. All other links are untracked by KI5QHC. You can use any supplier and [download the design for free](../README.md).
+**Referral disclosure** — KI5QHC may receive JLCPCB coupons when a new customer signs up through the referral link and places a first order. The Amazon links below are affiliate links. You can use any supplier and [download the design for free](../README.md).
 
 **Prototype only.** A3 has not been built or bench-tested. Check the [test record](test.md) before spending money. Start with a small run.
 
@@ -24,6 +24,8 @@ Use the [full hand parts list](hand.csv) for quantities, footprints and jumpers.
 
 ## Cables, tools and housing
 
-Both planned kits exclude external cables. Reuse a printer data cable if you have one. Match the host end to your computer or Pi and the device end to standard USB-B. Search for [USB-A to USB-B](https://www.amazon.com/s?k=USB+A+to+USB+B+printer+data+cable) or [USB-C to USB-B](https://www.amazon.com/s?k=USB+C+to+USB+B+printer+data+cable). Verify radio wiring against the [pinout](build.md) with a continuity meter. A matching plug alone does not establish compatibility.
+**Paid links** — As an Amazon Associate I earn from qualifying purchases. Both Amazon cable searches below are affiliate links.
 
-For DIY assembly, gather a [temperature-controlled soldering iron](https://www.amazon.com/s?k=temperature+controlled+soldering+iron), solder, flux, cutters and a [multimeter with continuity mode](https://www.amazon.com/s?k=digital+multimeter+continuity+buzzer). Dry-fit the 90 x 73 mm board, jack, wire bends and USB plug before choosing an [insulating project box](https://www.amazon.com/s?k=ABS+electronics+project+box). No specific enclosure has been verified.
+Both planned kits exclude external cables. Reuse a printer data cable if you have one. Match the host end to your computer or Pi and the device end to standard USB-B. Search for [USB-A to USB-B](https://www.amazon.com/s?k=USB+A+to+USB+B+printer+data+cable&tag=ki5qhc00-20) or [USB-C to USB-B](https://www.amazon.com/s?k=USB+C+to+USB+B+printer+data+cable&tag=ki5qhc00-20). Verify radio wiring against the [pinout](build.md) with a continuity meter. A matching plug alone does not establish compatibility.
+
+**Amazon affiliate links** — For DIY assembly, gather a [temperature-controlled soldering iron](https://www.amazon.com/s?k=temperature+controlled+soldering+iron&tag=ki5qhc00-20), solder, flux, cutters and a [multimeter with continuity mode](https://www.amazon.com/s?k=digital+multimeter+continuity+buzzer&tag=ki5qhc00-20). Dry-fit the 90 x 73 mm board, jack, wire bends and USB plug before choosing an [insulating project box](https://www.amazon.com/s?k=ABS+electronics+project+box&tag=ki5qhc00-20). No specific enclosure has been verified.
