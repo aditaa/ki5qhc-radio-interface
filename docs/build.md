@@ -1,25 +1,48 @@
-# Building A3
+# Assemble and test A5 Gain
 
-[Compare board shops and find parts](sourcing.md)
+Use [the board view](Top.png) with the USB and Mini-DIN openings at the top. Allow access to both plugs. The 90 × 73 mm board has four M3 clearance holes at (4,4), (86,4), (4,69) and (86,69) mm from upper left. Use an insulating enclosure.
 
-## Factory order
+## Order the PCB
 
-Extract the release archive. Upload order/A3-Gerbers.zip without unpacking the inner ZIP. Quote two layers, 90 x 73 mm, FR4, 1.6 mm, 1 oz, green soldermask, white top legend, lead-free HASL subject to manufacturer review. For assembly add order/A3-BOM.csv and order/A3-CPL.csv. Select top-side SMT only, Economic where available. Through-hole parts including USB-B are excluded.
+Upload [A5-Gain-Gerbers.zip](../order/A5-Gain-Gerbers.zip) intact. Specify 90 × 73 mm, two layers, FR4, 1.6 mm, 1 oz copper, green solder mask and a white front legend. Confirm lead-free HASL is suitable for the 0.5 mm pitch at U1.
 
-Check 21 distinct part rows and 38 placements. Viewed from the top, USB-B faces the upper edge, U1 pin 1 is upper left, D3 and D4 cathodes are left. The CPL uses the upper left origin, right positive X and down negative Y. If the preview is offset or rotated, stop and review. Compare the actual quote against the [board view](Top.png).
+Select top-side Economic assembly at JLCPCB. Add the [assembly BOM](../order/A5-Gain-BOM.csv) and [placement file](../order/A5-Gain-CPL.csv). Check for 23 BOM lines and 43 placements per board, including two HR228434 transformers. The placement file uses the upper-left origin in millimeters with positive X to the right and negative Y down. Compare the preview with the [board view](Top.png) and [schematic](Circuit.pdf). Check orientation and resolve unmatched parts before approval.
 
-## Hand assembly
+The [five-board loose parts order](../order/A5-LCSC-5.csv) is for the builder. See [sourcing](sourcing.md) for the parts per board.
 
-1. Inspect the unpowered board for shorts, especially U1. Dry fit J1, transformers, pots, panel jack and housing. Four 3.2 mm holes have centers at (4,4), (86,4), (4,69), (86,69) mm from the upper left. Use insulating hardware. The USB-B face projects approximately 1.5 mm past the board edge. Verify access with a real plug before drilling the enclosure.
-2. Install the through-hole USB-B socket J1 on the top side with its opening outward. Solder all four signal pins and both shield tabs. Pin 1 is VBUS, 2 D-, 3 D+, 4 USB common, both shell tabs USB common. No external power supply goes into the interface.
-3. Install U3 with notch toward the upper edge and pin 1 in the square pad. Fit headers and jumpers per the settings below. Leave J4 open. Shorting its first two pins keys PTT even with JP4 removed.
-4. Fit the two linear trimmers and set the center wiper near zero ohms to terminal 1 (right pad). Fit [TY-400P](https://www.triadmagnetics.com/Asset/TY-400P.pdf) transformers with pin 1 dot toward the square pad. Meter each vertical winding pair separately before fitting. Spacing is 10.668 mm across and 9.525 mm vertically. Avoid any connection between USB common G and radio common RG.
-5. Mount the female Mini-DIN socket in an insulating panel. Run short internal leads between the numbered socket contacts and the same-numbered J2 pads. J2 pad 1 is square, followed by 2 through 6 from top to bottom. Leave pins 4 and 6 unconnected. Keep the socket shell isolated from USB ground. Check plug-to-pad continuity before applying power.
+## Factory inspection
+
+| Check | Expected |
+|---|---|
+| ICs and LEDs | U1 pin 1 upper left. D3 and D4 cathodes left. Q1 single lead to right. U3 pin 1 upper left. |
+| Transformers | T1 RX and T2 TX each have a dot at upper left on the USB side. The top row is pins 1 and 6. The bottom row is 3 and 4. Windings are vertical pairs. |
+| Amplifier | R19 absent. U2 pin 1 upper left. C10 through C12 and R3 through R6 fitted. Start with JP2 closed. |
+
+Never fit R19 with U2. It would connect two outputs. Check U1 solder joints for bridges. Confirm the side of each isolation component that belongs to G or RG. This audio interface is for low-voltage radio equipment only. It is not a safety barrier for hazardous voltages.
+
+## Through-hole parts
+
+1. Dry fit one complete board before soldering the batch. Fit J1 and J2 with their openings facing the same edge. Solder both USB shield stakes and all three Mini-DIN shell tabs. USB shell is G. Mini-DIN tabs have no PCB ground connection. Do not bond the shells through a conductive case.
+2. Fit the BOCHEN 3296W-1-103 trimmers at RV1 and RV2. The component library shows 2.50 mm inline spacing and the board has 2.54 mm pitch, 0.8 mm holes. Center the wiper lead and confirm free fit before soldering. Measure the wiper to the grounded end at the right-hand pad and start near zero ohms. RV1 adjusts RX and RV2 adjusts TX.
+3. Cut the 40-position strip at the plastic grooves. Use three 2-pin sections for JP1, JP2 and JP4 plus one 3-pin section for JP3 per board. Fit the shorter tails into the PCB. Use 2.54 mm shunts.
+4. JP1 closed connects the RX winding return to RG for common-return receivers. For a floating speaker pair, remove JP1, use the two separate J3 pads with external attenuation as needed, and leave the normal RX contact unused. Verify the actual source levels. Never ground a bridged speaker output.
+5. JP2 closed gives unity voltage gain. Opening it allows about 2× AC gain subject to available headroom. Leave JP3 open until radio audio requirements are known. Use one shunt on JP3, pins 1–2 for data level or 2–3 for the attenuated mic path. JP4 stays open until PTT is checked. J4 bypasses JP4 and should be left empty.
+6. J3, J4 and J5 need no headers for the standard kit. J5 duplicates the first six J2 contacts for alternate wiring. Use one radio connection at a time. Verify contact numbers by continuity on the actual jack and cable before connecting a radio.
+
+| J2 / J5 | Function |
+|---|---|
+| 1 | TX audio to radio |
+| 2 | Radio common RG |
+| 3 | Active-low optocoupler PTT |
+| 4 | Unused |
+| 5 | RX audio into interface |
+| 6 | Unused |
+
+This interface is for analog packet audio. Confirm radio-specific pin assignments, signal levels, PTT sink current and voltage. A matching connector does not establish compatibility.
 
 ## Radio cable
 
 TK-790 example only. The external cable needs a male six-pin Mini-DIN and a male DB25 at the radio. Trust the stamped contact numbers on the actual parts. The solder side mirrors the mating face. This is a four-signal 1200-baud interface. Do not assume every six-pin accessory or PS/2 cable is compatible. Confirm AI1 is programmed for active-low External PTT, save the previous radio configuration, and set a short transmit timeout. See the [Kenwood service manual](https://www.repeater-builder.com/kenwood/pdfs/tk-790-svc-man-2001.pdf).
-
 
 | J2 / Mini-DIN contact | TK-790 DB25 male | Signal |
 |---|---|---|
@@ -34,13 +57,16 @@ TK-790 example only. The external cable needs a male six-pin Mini-DIN and a male
 - JP2 closed for unity TX gain, open for approximately double AC gain. Start closed.
 - JP3 pins 1–2 for DATA, 2–3 for MIC (about 40 dB pad unloaded). Leave open until the radio input is confirmed. Factory Kenwood DATA has R641 fitted and R640 absent. Reversed configuration uses mic level. Do not feed data level into a mic-level input.
 - JP4 open inhibits USB keying. Install last after checking keying off-radio.
-- TH-9800 option requires a different harness. Remove JP1. Connect both floating speaker wires separately via J3 pins 1 and 2 with appropriate external attenuation, leaving J2 pin 5 unused. Never ground either speaker output. The normal six-pin socket alone does not carry this separate return. Verify exact radio mic/PTT pinout and levels before connecting. This harness has not been validated.
+- TH-9800 option requires a different harness. Remove JP1. Connect both floating speaker wires separately via J3 pins 1 and 2 with appropriate external attenuation, leaving contact 5 of J2 and J5 unused. Never ground either speaker output. The normal six-pin socket alone does not carry this separate return. Verify exact radio mic/PTT pinout and levels before connecting. This harness has not been validated.
 
-## Commission one unit
+## Commissioning checklist
 
-With power off check J1 pin 1 to pin 4 for shorts and G to radio ground for isolation. Start with no radio, no JP4 and a current-limited USB supply. Check D4, 5 V supply, 3.3 V at C2, 1.8 V at C1 and approximately half supply at U2 output. Use a USB Type-B data cable to the host. Confirm playback and capture in aplay -l and arecord -l and the HID device in the Dire Wolf cm108 utility. Set the ALSA card in tk790.conf. Disable mic boost, automatic gain and loopback. Keep transmit disabled and verify receive decoding first.
+Record the results in the [test log](test.md).
 
-For off-radio keying test fit JP4. Use an isolated 3 V battery through 10 k to J2 pin 3, negative to J2 pin 2. Check near 3 V idle and near zero keyed with D3 lit. Check startup and USB disconnection. Remove battery, test resistor and JP4. Confirm no unwanted keying before connecting the radio.
-
-Check TX level into 10 k on J2 pins 1–2 using a scope. Verify the radio locks on 144.390 MHz, below the K split factory range. Use a rated 50 ohm load and service monitor before antenna operation. Set licensed call, minimum radio power, short time-out and wide FM with tones off. Enable PTT CM108 in the config only after matching audio and HID, then install JP4 with power off. Check carrier frequency, both tones, deviation, release and independent packet decoding. Increase RV2 from zero. Use JP2 open only when needed. No RF performance, EMC, gain, or USB enumeration has yet been tested on hardware.
-
+- [ ] With cables removed, confirm no USB supply short and no DC continuity between G and RG. Repeat after fitting the case and cabling. Check winding continuity and verify the isolation gap is clean.
+- [ ] Power off-radio from current-limited USB with JP4 removed. Check 5 V, C2 near 3.3 V and C1 near 1.8 V. U2 output should bias near half its supply.
+- [ ] Verify audio capture, playback and HID on the intended host, including cold start and reconnect. Set the ALSA card and licensed callsign in a copy of [tk790.conf](tk790.conf). Leave automatic transmissions disabled. Turn off mic boost, automatic gain and loopback. Confirm reception of known-good packets before enabling PTT.
+- [ ] Off-radio, test the PTT path with an isolated 3 V battery, negative to J5 pin 2 and positive via 10 kΩ to J5 pin 3. Fit JP4 for the test. Check high idle and near zero keyed. Verify clean release on unkey and disconnect, no startup keying and inhibition when JP4 is removed. Remove the test circuit. Verify under the intended radio's actual load before use.
+- [ ] Measure 1200 and 2200 Hz levels through both transformers into representative loads. Compare tone balance, hum and clipping. Confirm adequate drive at unity gain and open JP2 only if needed. Leave R19 open.
+- [ ] For a TK-790, check its exact split, DB25 wiring, programmable active-low input and frequency lock independently. 144.390 MHz is below the K split's factory range. Use a rated 50 Ω dummy load, low transmit power and a short timeout. Verify deviation, spectral performance, release and decode from an independent receiver before antenna use.
+- [ ] Record supplier IDs, batch, firmware, radio, settings and results for two assemblies before ordering more.

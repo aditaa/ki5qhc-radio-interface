@@ -1,8 +1,8 @@
-# Where to source A3
+# Where to source A5 Gain
 
 **Referral disclosure** — KI5QHC may receive JLCPCB coupons when a new customer signs up through the referral link and places a first order. The Amazon links below are affiliate links. You can use any supplier and [download the design for free](../README.md).
 
-**Prototype only.** A3 has not been built or bench-tested. Check the [test record](test.md) before spending money. Start with a small run.
+**Prototype only.** A5 Gain has not been built or bench-tested. Check the [test record](test.md) before spending money. Start with a small run.
 
 ## Board and surface-mount assembly
 
@@ -12,15 +12,19 @@ Compare [JLCPCB without referral](https://jlcpcb.com/) and [PCBWay](https://www.
 
 ## Parts you solder
 
-Use the [full hand parts list](hand.csv) for quantities, footprints and jumpers. These links are searches or catalog references. Check drawings and stock before ordering.
+The [hand BOM](hand.csv) includes stock and pricing snapshots. Use the [five-board order CSV](../order/A5-LCSC-5.csv) for LCSC. Pack minimums leave some extra headers and shunts.
 
-| Part | Per board | Check before buying |
-|---|---:|---|
-| [On Shore USB-B1HSB6](https://www.digikey.com/en/products/result?keywords=USB-B1HSB6) | 1 | Right-angle USB-B, including shield tab spacing |
-| [MD-60CV-JVP](https://www.jameco.com/z/MD-60CV-Jameco-ValuePro-Connector-Circular-Mini-DIN-Female-6-Position-Solder-Bucket-Straight-Panel-Mount_2076762.html) | 1 | Female six-pin panel jack with solder cups |
-| [Triad TY-400P](https://www.digikey.com/en/products/result?keywords=TY-400P) | 2 | Compare pin spacing and winding pairs with the build guide |
-| [3296W-1-103LF](https://www.mouser.com/c/?q=3296W-1-103LF) | 2 | 10 kOhm, top adjust, inline pins |
-| [PC817A](https://www.lcsc.com/search?q=PC817A) | 1 | A grade, DIP-4 through-hole, 7.62 mm rows |
+**Amazon affiliate links** — As an Amazon Associate I earn from qualifying purchases. The searches below may show parts with different pin layouts. Before ordering, compare the seller’s drawing with the [PCB footprints](../hardware/A5.pretty/), especially the mounting tabs on both sockets.
+
+| Part at LCSC | Per board | Amazon US search (paid links) | Fit check |
+|---|---:|---|---|
+| [Shou Han BF 90](https://www.lcsc.com/product-detail/C456014.html) | 1 | [USB-B socket](https://www.amazon.com/s?k=USB+2.0+type+B+female+right+angle+4+pin+PCB+through+hole+socket&tag=ki5qhc00-20) | Right-angle USB-B socket and two shield stakes |
+| [Connfly DS1093-01-PN60](https://www.lcsc.com/product-detail/C77848.html) | 1 | [6-pin Mini-DIN socket](https://www.amazon.com/s?k=6+pin+mini+DIN+female+right+angle+PCB+mount+shielded+socket&tag=ki5qhc00-20) | Right-angle Mini-DIN, three shell tabs |
+| [BOCHEN 3296W-1-103](https://www.lcsc.com/product-detail/C118954.html) | 2 | [10 kΩ trimmers](https://www.amazon.com/s?k=3296W-1-103+10K+multi+turn+trimmer+top+adjust&tag=ki5qhc00-20) | Top adjust, center wiper. Dry fit before soldering |
+| [ZHOURI 40-pin strip](https://www.lcsc.com/product-detail/C2977586.html) | 9 pins | [Breakaway headers](https://www.amazon.com/s?k=2.54mm+40+pin+single+row+straight+male+breakaway+header&tag=ki5qhc00-20) | 2.54 mm pitch. Cut three pairs and one triple |
+| [DEALON jumper caps](https://www.lcsc.com/product-detail/C2998928.html) | 4 | [Jumper caps](https://www.amazon.com/s?k=2.54mm+2+pin+jumper+caps+shunts&tag=ki5qhc00-20) | 2.54 mm pitch |
+
+The factory installs both [HanRun HR228434 transformers](https://jlcpcb.com/partdetail/3135711-HR228434/C2895407), the [Lite-On optocoupler](https://jlcpcb.com/partdetail/liteon-LTV_817S_TA1C/C109227), amplifier, codec and other surface-mount parts. Check the [assembly catalog](../hardware/catalog.csv) before substituting anything. The [transformer drawing](https://datasheet.lcsc.com/datasheet/pdf/0a9d0a824d358f2595d808fc1691fbee.pdf?productCode=C2895407) gives pin orientation and pad dimensions. Verify audio levels under the actual radio load.
 
 ## Cables, tools and housing
 
@@ -28,4 +32,4 @@ Use the [full hand parts list](hand.csv) for quantities, footprints and jumpers.
 
 Both planned kits exclude external cables. Reuse a printer data cable if you have one. Match the host end to your computer or Pi and the device end to standard USB-B. Search for [USB-A to USB-B](https://www.amazon.com/s?k=USB+A+to+USB+B+printer+data+cable&tag=ki5qhc00-20) or [USB-C to USB-B](https://www.amazon.com/s?k=USB+C+to+USB+B+printer+data+cable&tag=ki5qhc00-20). Verify radio wiring against the [pinout](build.md) with a continuity meter. A matching plug alone does not establish compatibility.
 
-**Amazon affiliate links** — For DIY assembly, gather a [temperature-controlled soldering iron](https://www.amazon.com/s?k=temperature+controlled+soldering+iron&tag=ki5qhc00-20), solder, flux, cutters and a [multimeter with continuity mode](https://www.amazon.com/s?k=digital+multimeter+continuity+buzzer&tag=ki5qhc00-20). Dry-fit the 90 x 73 mm board, jack, wire bends and USB plug before choosing an [insulating project box](https://www.amazon.com/s?k=ABS+electronics+project+box&tag=ki5qhc00-20). No specific enclosure has been verified.
+**Amazon affiliate links** — For DIY assembly, gather a [temperature-controlled soldering iron](https://www.amazon.com/s?k=temperature+controlled+soldering+iron&tag=ki5qhc00-20), solder, flux, cutters and a [multimeter with continuity mode](https://www.amazon.com/s?k=digital+multimeter+continuity+buzzer&tag=ki5qhc00-20). Dry-fit the 90 x 73 mm board, both sockets and plugs before choosing an [insulating project box](https://www.amazon.com/s?k=ABS+electronics+project+box&tag=ki5qhc00-20). No specific enclosure has been verified.

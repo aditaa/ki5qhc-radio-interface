@@ -1,39 +1,24 @@
-# KI5QHC Radio Interface
+# KI5QHC Radio Interface · A5 Gain
 
-**Open hardware · Revision A3 · Unbuilt engineering prototype**
+An open-source USB audio and push-to-talk interface for **1200-baud AFSK packet radio**. One USB cable carries audio and PTT between the host and a CM108B. Two transformers isolate the audio paths, and an optocoupler isolates PTT. The board includes adjustable RX and TX levels and switchable transmit gain. Run a software TNC such as [Dire Wolf](https://github.com/wb2osz/direwolf) on the host.
 
-Build your own isolated USB audio and push-to-talk interface for 1200-baud AFSK packet radio. The design uses a CM108B USB audio chip, two audio transformers and a PC817A optocoupler. A standard USB Type-B socket replaces the permanent USB lead. The radio connects through a six-pin Mini-DIN jack wired to the board.
+**Prototype status** · The design passed KiCad and assembly-file checks. Hardware fit, audio performance, USB operation, PTT release and RF behavior still need bench testing. [Test plan](docs/test.md)
 
-**You can order this design from any manufacturer, modify it, share it and sell your own builds under the [share-alike licenses](LICENSE.md).** No purchase from KI5QHC, proprietary firmware or paid download is required. The same board sources, order files, hand parts list and test plan are available to everyone. Commercial chips and manufacturer services remain third-party products.
+[Build guide](docs/build.md) · [Circuit PDF](docs/Circuit.pdf) · [Parts and sourcing](docs/sourcing.md) · [Kit costs](docs/kits.md) · [Verify the design](docs/rebuild.md)
 
-[Parts, cables and supplier disclosure](docs/sourcing.md)
+![A5 Gain component side with USB-B at upper left and six-pin Mini-DIN at upper right](docs/Top.png)
 
-[Download releases](https://github.com/aditaa/ki5qhc-radio-interface/releases) · [Order your own](docs/build.md) · [Circuit PDF](docs/Circuit.pdf) · [All hand parts](docs/hand.csv) · [Test status](docs/test.md)
+## Build your own
 
-![A3 board, component side, showing solder pads and legend](docs/Top.png)
+1. Download the repository at one commit. Use the [Gerbers](order/A5-Gain-Gerbers.zip), [SMT bill of materials](order/A5-Gain-BOM.csv) and [placement file](order/A5-Gain-CPL.csv) together. The board is 90 × 73 mm with 43 top-side SMT placements.
+2. Buy the [through-hole parts](docs/hand.csv). The [LCSC import file](order/A5-LCSC-5.csv) covers five boards including minimum pack quantities. Both sockets mount directly on the PCB.
+3. Follow the [assembly guide](docs/build.md). **Fit U2 and leave R19 empty**, even though the board legend shows both options. Keep JP4 open until PTT has been checked off-radio.
+4. Verify the [radio cable](docs/build.md#radio-cable) against the specific radio. Start with the [receive-first Dire Wolf example](docs/tk790.conf). The TK-790 K split starts at 148 MHz, so 144.390 MHz needs separate radio verification.
 
-## Three ways to build
+## Open hardware and costs
 
-| Option | What you get | What you do |
-|---|---|---|
-| Self-source | Free editable files and fabrication data | Choose a vendor, buy the parts, assemble and test |
-| DIY kit from KI5QHC · planned | PCB with factory SMT installed, loose hand parts, USB-B and Mini-DIN sockets, internal hookup wire and jumpers | Solder through-hole parts, mount the jack, assemble and test |
-| Assembled unit from KI5QHC · planned | The same circuit assembled, housed and individually bench-tested before shipment | Supply both cables and configure your station |
+You can build, modify, share and sell this design under the [share-alike licenses](LICENSE.md). All editable [KiCad sources](hardware/), [manufacturing files](order/) and [build tools](tools/) are available here. No purchase from KI5QHC is required.
 
-**Neither product includes a USB cable or a radio cable.** Use a USB data cable with a standard Type-B device end and a radio-specific Mini-DIN cable. See the [connector and jumper guide](docs/build.md#radio-cable). The radio, computer, antenna and power supply are separate. No prices, orders or delivery dates are being offered here. The DIY enclosure and mounting hardware are builder-supplied. See [kit scope and costs](docs/kits.md).
+The five-board factory quote plus estimated loose parts comes to **$63.77 for five kits**, or about **$12.75 each** before additional charges and labor. See [cost assumptions and planned kits](docs/kits.md). Both planned kits exclude external cables. The [sourcing guide](docs/sourcing.md) labels optional Amazon affiliate links and the JLCPCB referral.
 
-## Before you spend money
-
-A3 has passed digital consistency checks. **No board has been assembled or tested.** Physical fit, USB enumeration, audio levels, PTT release, RF behavior and EMC remain unverified. Start with a single finished prototype. Read the [acceptance checklist](docs/test.md) and report results with revision and part numbers in [Issues](https://github.com/aditaa/ki5qhc-radio-interface/issues). Never post credentials or private radio programming.
-
-The first wiring example is the Kenwood TK-790. The K variant's published frequency range begins at 148 MHz. This interface cannot guarantee operation at 144.390 MHz. The board does not program radios, supply RF power or implement a TNC in firmware. The host runs software such as [Dire Wolf](https://github.com/wb2osz/direwolf).
-
-## Source map
-
-- [hardware](hardware/) contains KiCad 7 PCB, embedded-symbol pin schematic and electrical tables.
-- [order](order/) contains a matching Gerber ZIP, top-side assembly BOM and placement CSV. Use all three from the same revision.
-- [docs](docs/) contains the circuit, build instructions, test record and receive-first configuration.
-- [tools](tools/) contains the board generator, router and validation scripts. [Rebuild and verify](docs/rebuild.md).
-- [LICENSE.md](LICENSE.md) describes hardware, software and documentation rights. Include the source location with distributed boards.
-
-A3 supersedes the earlier captive-lead prototype. Its outline is **90 × 73 mm**. Earlier board files and placement coordinates are incompatible.
+Hardware uses CERN-OHL-S-2.0, software uses GPL-3.0-or-later and original documentation uses CC BY-SA 4.0. If you distribute a modified build, provide its matching source and retain the required notices.

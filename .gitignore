@@ -1,5 +1,31 @@
-build/
-*.kicad_prl
-*-backups/
-~*
+# Local build output and scratch files
+/build/
+/dist/
+/tmp/
+/.local-only/
+/.codex-attachments/
 __pycache__/
+*.py[cod]
+.venv/
+.env
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+~*
+*.bak
+
+# KiCad user state, lock files and backups
+*.kicad_prl
+*.lck
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*-backups/
+_autosave-*
+
+# Distribute source bundles separately. Only the current fabrication ZIP belongs here.
+*.zip
+!/order/A5-Gain-Gerbers.zip
+*.7z
+*.tar.gz
+*.rar

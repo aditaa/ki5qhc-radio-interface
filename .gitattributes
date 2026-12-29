@@ -2,3 +2,5 @@
 *.png binary
 *.pdf binary
 *.zip binary
+# Preserve the exact manufacturer CSV bytes and their standard CRLF records.
+*.csv whitespace=cr-at-eol

@@ -1,21 +1,29 @@
-# Reproduce the A3 release
+# Verify A5 Gain
 
-Use Linux and KiCad 7.0.11 with matching footprint libraries and Python pcbnew bindings, Python 3.10+ and g++ with C++17. Set KICAD7_FOOTPRINT_DIR if the libraries are outside /usr/share/kicad/footprints. No external service is required to validate an extracted release.
+Run these commands from the repository root. The checksum manifest covers the distributed files except the manifest itself.
 
-From the repository root run
+```sh
+sha256sum -c SHA256SUMS
+python3 tools/check.py
+```
 
-    sha256sum -c SHA256SUMS
-    python3 tools/check.py
-    sh tools/rebuild.sh
-    python3 tools/geometry.py
-    kicad-cli sch export netlist --format kicadxml -o build/test.xml hardware/Radio.kicad_sch
-    python3 tools/check.py --xml
-    python3 tools/pack.py
+The Python check compares the PCB pin table, component numbers, BOM, placements and paste openings. It also checks the five-board LCSC order against the hand BOM. The expected totals are 23 factory part lines, 43 placements and 145 solder joints per board. R19 is excluded.
 
-The generator writes the PCB and Gerbers in build/. The packer writes build/order/. It never overwrites the checked-in vendor files. KiCad may reorder drawing commands, identifiers and timestamps. Use the frozen order directory for repeat orders. The geometry check compares tracks, vias, drawing outline, pad geometry and part locations. It does not compare every filled zone or legend stroke. KiCad may warn that the library table lacks footprint libraries on a clean machine. The footprints are embedded. The local transformer footprint comes from tools/layout.py.
+## Rebuild the manufacturing files
 
-The schematic is a compact pin-level diagram with passive pin symbols, generated from the same connection tables. Equivalent net names connect. G and RG are separate. The XML check verifies connected pins, not electrical performance. The board and schematic were generated separately. If switching to a schematic-driven workflow, work on a copy and re-link by reference, retaining mounting holes and fiducials.
+Use Linux with KiCad 7.0.11, its matching standard footprints and Python pcbnew module, Python 3.10 or later, g++ with C++17 support and Poppler. Set KICAD7_FOOTPRINT_DIR to your actual footprint installation.
 
-For changes, edit tools/layout.py and the router if needed. The comparison with the frozen parts and pin tables will stop a modified build. Review changes before adopting new tables and regenerating the matching schematic with python3 tools/schematic.py. That command overwrites hardware/Radio.kicad_sch. Export the circuit PDF with kicad-cli sch export pdf -o docs/Circuit.pdf hardware/Radio.kicad_sch. Update component counts and the order BOM for any design changes. Review DRC, assembly orientations, reference numbers, plot files and supplier substitutions. Publish changes with new revision identifiers and corresponding source. Keep original releases intact.
+```sh
+export KICAD7_FOOTPRINT_DIR=/usr/share/kicad/footprints
+sh tools/rebuild.sh
+```
 
-A3 changes the prototype USB lead to a right-angle Type-B shell with two mounting tabs, moves the top edge and regenerates the placements. It specifies an off-board Mini-DIN socket for detachable radio wiring. The four conductors are soldered to J2. Port fit, case design, EMC, radio operation and cable compatibility still need physical validation.
+The script regenerates the layout under the ignored build directory, checks design rules and compares geometry with the stored PCB. It exports a schematic netlist, checks 151 connected pins and compares the new manufacturing layers with [the supplied order files](../order/), ignoring timestamp lines. The original verification matched 614 geometry records with zero DRC violations, footprint errors or unconnected pads. Hardware testing is [pending](test.md).
+
+## Edit the design
+
+Open [Radio.kicad_pro](../hardware/Radio.kicad_pro) in KiCad. The project library is under [hardware/A5.pretty](../hardware/A5.pretty/). The PCB generator in [layout.py](../tools/layout.py) and [router](../tools/route.cpp) determine the generated geometry. A manual board edit must be reflected in the generator to pass the rebuild check.
+
+The [schematic generator](../tools/schematic.py) rewrites the pin-level schematic from the design tables. The [footprint exporter](../tools/footprints.py) rewrites the project footprints and library table from the stored PCB. Run these only when intentionally refreshing those sources. The schematic and board share source data, so matching nets alone cannot establish the circuit's correctness.
+
+Run `python3 tools/cost.py` to update the estimate tables and calculator from the supplied quote and parts snapshots. Review the resulting diff before updating checksums.
