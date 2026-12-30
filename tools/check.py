@@ -60,9 +60,17 @@ assert len(allrefs)==len(cpl)==len(refs)==count and set(allrefs)==refs=={a[0] fo
 for label,group,fp,code in bom:
  for ref in group.split(','):
   assert parts[ref][2:4]==[catalog[code][1],fp] and label==catalog[code][2],ref
+# Independent target angles for the part numbers checked in the A5 top view.
+jlc_targets={'U1':('C371347',270),'U2':('C7377',270),'U3':('C109227',270),'Q1':('C20526',180)}
 for r,x,y,z,a in cpl:
  row=parts[r]
- assert (float(x),float(y),z,int(a))==(float(row[4]),round(float(row[5])-73,4),'Top',int(row[6])%360)
+ assert (float(x),float(y),z)==(float(row[4]),round(float(row[5])-73,4),'Top'),r
+ angle=int(row[6])%360
+ if r in jlc_targets:
+  code,target=jlc_targets[r]
+  assert angle==0 and row[2]==catalog[code][1],f'Recheck JLCPCB orientation for {r}'
+  angle=target
+ assert int(a)==angle,f'{r} JLCPCB rotation {a}, expected {angle}'
 with zipfile.ZipFile(root/d/(stem+'-Gerbers.zip')) as f:
  assert f.testzip() is None and len(f.namelist())==9
  paste=f.read('Radio-F_Paste.gtp').decode()

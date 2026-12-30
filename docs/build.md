@@ -12,6 +12,19 @@ The revised BOM moves C3 out of the 1 µF group. Use [Samsung C19702](https://jl
 
 The [five-board loose parts order](../order/A5-LCSC-5.csv) is for the builder. See [sourcing](sourcing.md) for the parts per board.
 
+## Check the JLCPCB placement preview
+
+With USB-B and Mini-DIN at the top, check the marks and leads against the pads. The supplied CPL already includes the rotations below for these JLCPCB parts. **Do not rotate them a second time** if the preview already matches. A draft corrected by hand needs no new upload.
+
+| Part | JLCPCB ID | CPL angle | Expected top view |
+|---|---|---:|---|
+| U1 CM108B | C371347 | 270° | Pin 1 at the upper-left triangle. A square package can fit the pads in the wrong orientation. |
+| U2 MCP6002 | C7377 | 270° | Pin 1 upper left, four leads on each side. |
+| U3 LTV-817S | C109227 | 270° | Pin 1 by the printed 1 at upper left, two leads on each side. |
+| Q1 MMBT3904 | C20526 | 180° | Two leads on the left, one on the right. |
+
+[JLCPCB uses positive counterclockwise angles](https://jlcpcb.com/help/article/pick-place-file-for-pcb-assembly). These corrections account for the library orientations seen in the A5 Gain preview. Check again after any part substitution or library change. For another assembler, verify its rotation convention before use.
+
 ## Factory inspection
 
 | Check | Expected |
@@ -21,7 +34,9 @@ The [five-board loose parts order](../order/A5-LCSC-5.csv) is for the builder. S
 | Capacitors | C3 at U1 pin 37 uses 10 µF in 0603 (C19702). C13 uses 10 µF in 0805 (C15850). |
 | Amplifier | R19 absent. U2 pin 1 upper left. C10 through C12 and R3 through R6 fitted. Start with JP2 closed. |
 
-Never fit R19 with U2. It would connect two outputs. Check U1 solder joints for bridges. Confirm the side of each isolation component that belongs to G or RG. This audio interface is for low-voltage radio equipment only. It is not a safety barrier for hazardous voltages.
+**Why are the R19 pads empty?** The same board once supported a build without the amplifier. A 0 Ω link at R19 could bypass it and feed the transmit path directly from the CM108B. A5 Gain uses U2 instead. Fitting R19 would tie the CM108B output (U1 pin 30) to the amplifier output (U2 pin 1). Leave both pads bare, even if the legend says “R19 OR U2”. The BOM, placement file and paste stencil all omit R19.
+
+Check U1 solder joints for bridges. Confirm the side of each isolation component that belongs to G or RG. This audio interface is for low-voltage radio equipment only. It is not a safety barrier for hazardous voltages.
 
 ## Through-hole parts
 

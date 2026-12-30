@@ -38,8 +38,13 @@ for m,a in mpns.items():
  fp={rows[r][3] for r in rr}
  assert len(fp)==1
  bom.append([a['Comment'],','.join(rr),fp.pop(),a['ID']])
+# JLCPCB library zero angles relative to KiCad for the matched A5 parts.
+# The viewer needed a clockwise quarter-turn for the ICs and a half-turn for Q1.
+# Keep these offsets confined to the export, never rotate the PCB footprints.
+jlc_offset={'C371347':-90,'C7377':-90,'C109227':-90,'C20526':180}
 for r,v,m,fp,x,y,a,z,h in rows.values():
- if r in parts:cpl.append([r,x,round(float(y)-73,4),z,int(a)%360])
+ angle=(int(a)+jlc_offset.get(mpns[m]['ID'],0))%360
+ cpl.append([r,x,round(float(y)-73,4),z,angle])
 save(out/(stem+'-BOM.csv'),bom)
 save(out/(stem+'-CPL.csv'),cpl)
 with zipfile.ZipFile(out/(stem+'-Gerbers.zip'),'w',zipfile.ZIP_DEFLATED) as z:
