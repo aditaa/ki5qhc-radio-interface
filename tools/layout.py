@@ -72,8 +72,9 @@ def part(r,lib,mp,v,x,y,ns,rot=0,th=False,label=None):
  parts.append([r,v,mp,str(f.GetFPID().GetLibItemName()),x,65-y,rot,'Top',th])
 for i,(x,y) in enumerate([(4,-4),(86,-4),(4,61),(86,61)]):part('H'+str(i+1),'MountingHole:MountingHole_3.2mm_M3','M3','Mount',x,y,'-',th=True)
 def rc(r,x,y,v,ns,rot=0):
- cap=r[0]=='C';pkg='0603_1608Metric' if (cap and v in ('100n','1u')) or not cap else '0805_2012Metric'
- mp={'100n':'CC0603KRX7R9BB104','1u':'CL10A105KB8NNNC','4u7':'CL21A475KAQNNNE','10u':'CL21A106KAYNNNE'}.get(v,'RC0805FR-07'+v.upper()+('R' if v.isdigit() else '')+'L')
+ cap=r[0]=='C'
+ pkg='0805_2012Metric' if cap and (v=='4u7' or (v=='10u' and r!='C3')) else '0603_1608Metric'
+ mp={'100n':'CC0603KRX7R9BB104','1u':'CL10A105KB8NNNC','4u7':'CL21A475KAQNNNE','10u':'CL10A106KP8NNNC' if r=='C3' else 'CL21A106KAYNNNE'}.get(v,'RC0805FR-07'+v.upper()+('R' if v.isdigit() else '')+'L')
  if not cap:mp={'0':'0603WAF0000T5E','47':'0603WAF470JT5E','100':'0603WAF1000T5E','470':'0603WAF4700T5E','1k':'0603WAF1001T5E','2k2':'0603WAF2201T5E','4k7':'0603WAF4701T5E','10k':'0603WAF1002T5E','47k':'0603WAF4702T5E','100k':'0603WAF1003T5E'}[v]
  part(r,('Capacitor_SMD:C_' if cap else 'Resistor_SMD:R_')+pkg,mp,v,x,y,ns,rot,label=(x-3.25,y) if r=='C10' else (x,y-1.52) if rot==0 else (x+2.1,y))
 def hdr(r,x,y,ns,v,rot=0):
@@ -87,7 +88,7 @@ part('U1','Package_QFP:LQFP-48_7x7mm_P0.5mm','CM108B','CM108B',20,21,{8:'1V8',9:
 
 for i,x,n in [(1,17,'DM'),(2,23,'DP')]:
  part('D'+str(i),'Diode_SMD:D_SOD-323','H5VSD3B','ESD',x,10.05,n+' G',180 if i==1 else 0,label=(x,8.5))
-for i,x,y,v,n in [(1,11,21,'1u','G 1V8'),(2,11,24.5,'100n','G 3V3'),(3,26.1,14,'1u','AREG G'),(4,14.6,14,'100n','G 5V'),(5,27.7,19,'100n','AV G'),(6,27.7,24,'4u7','REF G'),(7,10,5,'1u','G 5V'),(8,29,27.5,'1u','MIC RXW')]:
+for i,x,y,v,n in [(1,11,21,'1u','G 1V8'),(2,11,24.5,'100n','G 3V3'),(3,26.1,14,'10u','AREG G'),(4,14.6,14,'100n','G 5V'),(5,27.7,19,'100n','AV G'),(6,27.7,24,'4u7','REF G'),(7,10,5,'1u','G 5V'),(8,29,27.5,'1u','MIC RXW')]:
  rc('C'+str(i),x,y,v,n)
 # 47 || 220 ohms per data line. Keep both paths short and symmetric.
 for i,x,n in [(15,19.25,'DM'),(16,21.5,'DP')]:

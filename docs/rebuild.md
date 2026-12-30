@@ -7,7 +7,7 @@ sha256sum -c SHA256SUMS
 python3 tools/check.py
 ```
 
-The Python check compares the PCB pin table, component numbers, BOM, placements and paste openings. It also checks the five-board LCSC order against the hand BOM. The expected totals are 23 factory part lines, 43 placements and 145 solder joints per board. R19 is excluded.
+The Python check compares the PCB pin table, component numbers, BOM, placements and paste openings. It also checks the five-board LCSC order against the hand BOM. The expected totals are 24 factory part lines, 43 placements and 145 solder joints per board. R19 is excluded.
 
 ## Rebuild the manufacturing files
 
@@ -18,7 +18,7 @@ export KICAD7_FOOTPRINT_DIR=/usr/share/kicad/footprints
 sh tools/rebuild.sh
 ```
 
-The script regenerates the layout under the ignored build directory, checks design rules and compares geometry with the stored PCB. It exports a schematic netlist, checks 151 connected pins and compares the new manufacturing layers with [the supplied order files](../order/), ignoring timestamp lines. The original verification matched 614 geometry records with zero DRC violations, footprint errors or unconnected pads. Hardware testing is [pending](test.md).
+The script regenerates the layout under the ignored build directory, checks design rules and compares geometry with the stored PCB. It checks that pads and tracks stay out of the 4 mm gap between ground zones and that no net crosses between sides. It exports a schematic netlist, checks SMT values and 151 connected pins and compares the new manufacturing layers with [the supplied order files](../order/), ignoring timestamp lines. The original verification matched 614 geometry records with zero DRC violations, footprint errors or unconnected pads. Hardware testing is [pending](test.md).
 
 ## Edit the design
 

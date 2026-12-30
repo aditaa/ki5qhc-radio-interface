@@ -11,8 +11,12 @@ parts={a[0]:a for a in rows('hardware/parts.csv') if a[-1]=='False' and a[0]!='R
 catalog={a[0]:a for a in rows('hardware/catalog.csv')[1:]}
 pcb=(root/'hardware/Radio.kicad_pcb').read_text()
 actual={}
+values={}
 for f in pcb.split('\n  (footprint "')[1:]:
  ref=re.search('fp_text reference "([^"]+)',f)[1]
+ if ref in parts:
+  values[ref]=re.search('fp_text value "([^"]+)',f)[1]
+  assert values[ref]==parts[ref][1] and f.split('"')[0].split(':')[-1]==parts[ref][3],ref
  for pad in f.split('\n    (pad "')[1:]:
   i=pad.split('"')[0]
   if not i:continue
@@ -32,18 +36,24 @@ expected={k:n for k,n in pins.items() if n!='-'}
 print('PCB agrees with',len(actual),'numbered pin records')
 if '--xml' in sys.argv:
  tree=ET.parse(root/'build/test.xml')
+ components={c.get('ref'):c.findtext('value') for c in tree.findall('./components/comp')}
+ for ref,val in values.items():assert components.get(ref)==val,ref
  sch={(node.get('ref'),node.get('pin')):net.get('name').lstrip('/') for net in tree.findall('./nets/net') if not net.get('name').startswith('unconnected-') for node in net.findall('node')}
  assert expected==sch,set(sch.items())^set(expected.items())
  print('Schematic matches',len(sch),'connected pins')
 def normalized(b):
  return [l for l in b.splitlines() if not any(x in l for x in (b'CreationDate',b'G04 Created by',b'; DRILL file'))]
-mode,count,lines,joints='Gain',43,23,145
+mode,count,lines,joints='Gain',43,24,145
 d=Path('order')
 stem='A5-'+mode
 refs=set(parts)
 assert 'R19' not in refs and set('U2 R3 R4 R5 R6 C10 C11 C12'.split()) <= refs
 bom=rows(d/(stem+'-BOM.csv'))[1:]
 cpl=rows(d/(stem+'-CPL.csv'))[1:]
+# U1 AREG36 bypass and TX coupling are both 10 uF but use different packages.
+assert pins['U1','37']==pins['C3','1']=='AREG' and pins['C3','2']=='G'
+for ref,code,footprint in [('C3','C19702','C_0603_1608Metric'),('C13','C15850','C_0805_2012Metric')]:
+ assert parts[ref][1]=='10u' and ['10uF',ref,footprint,code] in bom,ref
 allrefs=[ref for a in bom for ref in a[1].split(',')]
 assert len(bom)==len(set(a[3] for a in bom))==lines
 assert len(allrefs)==len(cpl)==len(refs)==count and set(allrefs)==refs=={a[0] for a in cpl}

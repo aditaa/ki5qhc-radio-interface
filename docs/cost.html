@@ -10,7 +10,7 @@ section,form{margin:16px 0;background:white;border:1px solid #d7dfd9;padding:18p
 table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}td,th{padding:7px;border-bottom:1px solid #dde6e1}td:first-child,th:first-child{text-align:left}tr.active{background:#def3e9}strong{display:block;font-size:1.75rem}p{margin:.65em 0}.note{font-size:.92rem;color:#415c60}
 </style>
 <header><small>KI5QHC   /   A5 GAIN   /   1200 AFSK</small><h1>A5 Gain kit costs</h1>
-<p>The five-board JLCPCB quote is <b>$57.93</b>. Add an estimated $5.84 for USB and Mini-DIN sockets, trimmers, headers and shunts. The factory installs the CM108B, audio transformers, PTT optocoupler and switchable TX amplifier.</p></header>
+<p>The original $57.93 quote predates the C3 change. The revised five-board factory estimate is <b>$58.15</b>. Get a fresh quote for the 24-line BOM. Add an estimated $5.84 for USB and Mini-DIN sockets, trimmers, headers and shunts. The factory installs the CM108B, audio transformers, PTT optocoupler and switchable TX amplifier.</p></header>
 <form class="grid" id="inputs">
 <label>Boards<select id="qty"><option>5</option><option>10</option><option>15</option><option>25</option><option>30</option><option>50</option></select></label>
 <label>JLCPCB batch $<input type="number" id="factory" min="0" step="any"></label>
@@ -22,14 +22,14 @@ table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:
 <section id="result" aria-live="polite"></section>
 <section><h2>Estimated production cost per kit</h2>
 <table><thead><tr><th>Boards</th><th>Factory batch</th><th>Loose parts</th><th>Batch total</th><th>Per kit</th></tr></thead><tbody id="table"></tbody></table>
-<p class="note">The five-board row uses the supplied factory quote including $2.00 PCB fabrication and $55.93 Economic assembly. The $6.18 extended components fee is already included. Loose parts use estimated regular prices. Other quantities use catalog estimates with $0.80 per bare PCB, $8.18 setup, $1.53 stencil, two $3.07 feeders and $0.0016 per joint. The table excludes additional freight, duties, taxes and labor.</p>
+<p class="note">The five-board estimate adds the catalog price difference for C3 to the previous quote ($2.00 PCB fabrication and $55.93 Economic assembly). The $6.18 extended components fee is already included. Loose parts use estimated regular prices. Other quantities use catalog estimates with $0.80 per bare PCB, $8.18 setup, $1.53 stencil, two $3.07 feeders and $0.0016 per joint. The table excludes additional freight, duties, taxes and labor.</p>
 <p><a href="https://jlcpcb.com/help/article/pcb-assembly-price">Assembly rates</a> · <a href="https://jlcpcb.com/partdetail/3135711-HR228434/C2895407">HanRun HR228434</a> · <a href="https://www.lcsc.com/product-detail/C77848.html">Mini-DIN connector</a></p></section>
 <section><h2>Five-board hand assembly order</h2>
 <table><thead><tr><th>LCSC item</th><th>Buy</th><th>Unit</th><th>Line</th></tr></thead><tbody>
 <tr><td><a href="https://www.lcsc.com/product-detail/C456014.html">USB-B · C456014</a></td><td>5</td><td>$0.1062</td><td>$0.531</td></tr><tr><td><a href="https://www.lcsc.com/product-detail/C77848.html">Mini-DIN 6 · C77848</a></td><td>5</td><td>$0.4500</td><td>$2.250</td></tr><tr><td><a href="https://www.lcsc.com/product-detail/C118954.html">10 kΩ trimmer · C118954</a></td><td>10</td><td>$0.1854</td><td>$1.854</td></tr><tr><td><a href="https://www.lcsc.com/product-detail/C2977586.html">40-pin strip · C2977586</a></td><td>5</td><td>$0.1734</td><td>$0.867</td></tr><tr><td><a href="https://www.lcsc.com/product-detail/C2998928.html">Shunt · C2998928</a></td><td>50</td><td>$0.0068</td><td>$0.340</td></tr>
 </tbody></table><p>Minimum pack quantities included. No enclosure, external cables or assembly labor in the estimates. Hardware testing is pending.</p></section>
 <script>
-const rows=[["Gain", 5, 39.7085, 725, 57.93, 5.842, 63.772, 12.7544], ["Gain", 10, 71.3495, 1450, 97.5195, 9.488, 107.0075, 10.70075], ["Gain", 15, 99.45, 2175, 130.78, 13.9685, 144.7485, 9.6499], ["Gain", 25, 164.471, 3625, 206.121, 20.6165, 226.7375, 9.0695], ["Gain", 30, 186.9315, 4350, 233.7415, 23.31, 257.0515, 8.56838], ["Gain", 50, 282.5611, 7250, 350.0111, 37.161, 387.1721, 7.74344]],$=id=>document.getElementById(id),money=v=>'$'+v.toFixed(2);
+const rows=[["Gain", 5, 39.927, 725, 58.1485, 5.842, 63.9905, 12.7981], ["Gain", 10, 71.5245, 1450, 97.6945, 9.488, 107.1825, 10.71825], ["Gain", 15, 99.647, 2175, 130.977, 13.9685, 144.9455, 9.66303], ["Gain", 25, 164.712, 3625, 206.362, 20.6165, 226.9785, 9.07914], ["Gain", 30, 187.1945, 4350, 234.0045, 23.31, 257.3145, 8.57715], ["Gain", 50, 282.9121, 7250, 350.3621, 37.161, 387.5231, 7.75046]],$=id=>document.getElementById(id),money=v=>'$'+v.toFixed(2);
 function draw(){
 const n=Number($('qty').value),sel=rows.find(r=>r[1]==n);
 $('factory').placeholder=money(sel[4]);$('loose').placeholder=money(sel[5]);
@@ -37,7 +37,7 @@ const val=(k,f)=>$(k).value===''?f:Number($(k).value);
 const a=val('factory',sel[4]),b=val('loose',sel[5]),total=a+b+val('other',0);
 const cell=(label,v)=>'<div>'+label+'<strong>'+money(v)+'</strong></div>';
 $('result').innerHTML=$('inputs').checkValidity()?'<small>'+n+' BOARDS / GAIN</small><div class="grid">'+cell('Factory',a)+cell('Hand parts',b)+cell('Batch',total)+cell('Each',total/n)+'</div>':'Enter nonnegative prices.';
-$('table').innerHTML=rows.map(r=>'<tr class="'+(r[1]==n?'active':'')+'"><td>'+r[1]+(r[1]==5?' · quoted factory':' · estimate')+'</td>'+r.slice(4).map(p=>'<td>'+money(p)+'</td>').join('')+'</tr>').join('');
+$('table').innerHTML=rows.map(r=>'<tr class="'+(r[1]==n?'active':'')+'"><td>'+r[1]+(r[1]==5?' · C3 estimate':' · estimate')+'</td>'+r.slice(4).map(p=>'<td>'+money(p)+'</td>').join('')+'</tr>').join('');
 }
 $('qty').onchange=()=>{$('factory').value='';$('loose').value='';draw()};
 $('inputs').oninput=draw;$('inputs').onreset=()=>setTimeout(draw,0);$('inputs').onsubmit=e=>e.preventDefault();draw();

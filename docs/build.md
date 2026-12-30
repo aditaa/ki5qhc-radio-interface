@@ -1,12 +1,14 @@
 # Assemble and test A5 Gain
 
-Use [the board view](Top.png) with the USB and Mini-DIN openings at the top. Allow access to both plugs. The 90 × 73 mm board has four M3 clearance holes at (4,4), (86,4), (4,69) and (86,69) mm from upper left. Use an insulating enclosure.
+Use [the board view](Top.png) with the USB and Mini-DIN openings at the top. Allow access to both plugs. The 90 × 73 mm board has four M3 clearance holes at (4,4), (86,4), (4,69) and (86,69) mm from upper left. Use an insulating enclosure and nylon mounting hardware. At H2, beside the Mini-DIN, the nearest J2 shell pad starts about 3.5 mm from the mounting hole center. Use a head or washer up to 6 mm in diameter there and check clearance before tightening.
 
 ## Order the PCB
 
 Upload [A5-Gain-Gerbers.zip](../order/A5-Gain-Gerbers.zip) intact. Specify 90 × 73 mm, two layers, FR4, 1.6 mm, 1 oz copper, green solder mask and a white front legend. Confirm lead-free HASL is suitable for the 0.5 mm pitch at U1.
 
-Select top-side Economic assembly at JLCPCB. Add the [assembly BOM](../order/A5-Gain-BOM.csv) and [placement file](../order/A5-Gain-CPL.csv). Check for 23 BOM lines and 43 placements per board, including two HR228434 transformers. The placement file uses the upper-left origin in millimeters with positive X to the right and negative Y down. Compare the preview with the [board view](Top.png) and [schematic](Circuit.pdf). Check orientation and resolve unmatched parts before approval.
+Select top-side Economic assembly at JLCPCB. Add the [assembly BOM](../order/A5-Gain-BOM.csv) and [placement file](../order/A5-Gain-CPL.csv). Check for 24 BOM lines and 43 placements per board, including two HR228434 transformers. The placement file uses the upper-left origin in millimeters with positive X to the right and negative Y down. Compare the preview with the [board view](Top.png) and [schematic](Circuit.pdf). Check orientation and resolve unmatched parts before approval.
+
+The revised BOM moves C3 out of the 1 µF group. Use [Samsung C19702](https://jlcpcb.com/partdetail/C19702) at C3 per the pin 37 table in the [C-Media application notes, page 25](https://www.cmedia.com.tw/storage/upload/sync_file/E07-0020%20HS-100B_CM108B_CM119B_Application%20Notes_v1.%2050.pdf#page=25). If updating an existing quote, replace the BOM and confirm that C3 appears exactly once. The Gerbers and placement coordinates are unchanged.
 
 The [five-board loose parts order](../order/A5-LCSC-5.csv) is for the builder. See [sourcing](sourcing.md) for the parts per board.
 
@@ -16,6 +18,7 @@ The [five-board loose parts order](../order/A5-LCSC-5.csv) is for the builder. S
 |---|---|
 | ICs and LEDs | U1 pin 1 upper left. D3 and D4 cathodes left. Q1 single lead to right. U3 pin 1 upper left. |
 | Transformers | T1 RX and T2 TX each have a dot at upper left on the USB side. The top row is pins 1 and 6. The bottom row is 3 and 4. Windings are vertical pairs. |
+| Capacitors | C3 at U1 pin 37 uses 10 µF in 0603 (C19702). C13 uses 10 µF in 0805 (C15850). |
 | Amplifier | R19 absent. U2 pin 1 upper left. C10 through C12 and R3 through R6 fitted. Start with JP2 closed. |
 
 Never fit R19 with U2. It would connect two outputs. Check U1 solder joints for bridges. Confirm the side of each isolation component that belongs to G or RG. This audio interface is for low-voltage radio equipment only. It is not a safety barrier for hazardous voltages.

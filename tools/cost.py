@@ -11,6 +11,14 @@ quote=round(sum(float(a['USD']) for a in rows('docs/quote-5.csv')),2)
 assert quote==57.93
 def unit(r,q):
  return float([b for a,b in (x.split('@') for x in r['TierUSD'].split()) if int(a)<=q][-1])
+def component_cost(a,qty):
+ need=max(int(a['MinQty']),qty+int(a['Extra']))
+ price=unit(a,need)
+ return need,price,round(price*need,5)
+def c3_delta(n):
+ # The older order used six 1 uF caps per board. Only C3 changed.
+ def cost(code,qty):return component_cost(catalog[code],qty)[2]
+ return cost('C19702',n)+cost('C15849',5*n)-cost('C15849',6*n)
 def pcb(n):
  bom=rows('order/A5-Gain-BOM.csv')
  lines=[]; joints=0
@@ -18,9 +26,7 @@ def pcb(n):
   a=catalog[b['LCSC Part #']]
   qty=n*len(b['Designator'].split(','))
   joints+=qty*int(a['Joints'])
-  need=max(int(a['MinQty']),qty+int(a['Extra']))
-  price=unit(a,need)
-  lines.append([a['ID'],b['Designator'],qty,need,price,round(price*need,5)])
+  lines.append([a['ID'],b['Designator'],qty,*component_cost(a,qty)])
  assert joints==n*145
  return sum(l[-1] for l in lines),joints,lines
 def loose(n):
@@ -35,8 +41,8 @@ def loose(n):
 def estimate(n):
  smt,joints,parts=pcb(n)
  cash,items=loose(n)
- # Only the five-board lot has a factory quote. Other quantities retain the planning assumptions.
- factory=quote if n==5 else 8.18+1.53+2*3.07+.80*n+smt+joints*.0016
+ # Adjust the original five-board quote only for the catalog difference at C3.
+ factory=quote+c3_delta(n) if n==5 else 8.18+1.53+2*3.07+.80*n+smt+joints*.0016
  return ['Gain',n,round(smt,5),joints,round(factory,5),round(cash,5),round(factory+cash,5),round((factory+cash)/n,5)],parts+items
 if __name__=='__main__':
  data=[]
@@ -46,7 +52,7 @@ if __name__=='__main__':
   for n in [5,10,15,25,30,50]:
    summary,detail=estimate(n)
    data.append(summary)
-   w.writerow(summary+['JLCPCB quote' if n==5 else 'Estimate'])
+   w.writerow(summary+['Prior quote + estimated C3 change' if n==5 else 'Estimate'])
    print(*summary)
    if n==5:
     with (base/'docs/cost-Gain.csv').open('w',newline='') as df:

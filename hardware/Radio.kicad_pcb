@@ -2645,7 +2645,7 @@
         (effects (font (size 1 1) (thickness 0.15)))
       (tstamp 5b4bf7f7-e1e9-4e5c-a25a-626d359a768e)
     )
-    (fp_text value "1u" (at 0 1.43) (layer "F.Fab") hide
+    (fp_text value "10u" (at 0 1.43) (layer "F.Fab") hide
         (effects (font (size 1 1) (thickness 0.15)))
       (tstamp a6c5fcc4-6469-4b39-a752-aebd8b0c368a)
     )
