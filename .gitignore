@@ -23,8 +23,10 @@ Thumbs.db
 *-backups/
 _autosave-*
 
-# Distribute source bundles separately. Only the current fabrication ZIP belongs here.
+# Keep the public tree small when unpacking the project locally.
+/A5-Gain/
 *.zip
+!/A5-Gain-Source.zip
 !/order/A5-Gain-Gerbers.zip
 *.7z
 *.tar.gz
