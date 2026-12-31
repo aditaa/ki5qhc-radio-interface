@@ -20,6 +20,8 @@ On GitHub, choose **Code → Download ZIP**. Extract the project and open `order
 
 ## Build guide
 
+**[Radio cables and wiring](cables/README.md)** · Kenwood TK-790 parts, solder-side diagram and continuity checks.
+
 <details>
 <summary><strong>Amazon parts for hand assembly, cables and tools (paid links)</strong></summary>
 
@@ -40,7 +42,7 @@ Quantities above cover the build. Two 40-pin strips supply the 45 pins needed fo
 ### Cables, tools and mounting
 
 - Reuse a printer data cable or choose [USB-A to USB-B](https://www.amazon.com/s?k=USB+A+to+USB+B+printer+data+cable&tag=ki5qhc00-20) or [USB-C to USB-B](https://www.amazon.com/s?k=USB+C+to+USB+B+printer+data+cable&tag=ki5qhc00-20).
-- For the TK-790 harness, use a [6-pin Mini-DIN male plug](https://www.amazon.com/s?k=6+pin+mini+DIN+male+plug+solder+connector+hood&tag=ki5qhc00-20), [DB25 male plug and hood](https://www.amazon.com/s?k=DB25+male+solder+cup+connector+with+hood&tag=ki5qhc00-20) and [shielded cable](https://www.amazon.com/s?k=4+conductor+shielded+stranded+audio+cable&tag=ki5qhc00-20). Check the pinout below.
+- See the [TK-790 cable parts and wiring guide](cables/README.md#kenwood-tk-790) for the six-pin Mini-DIN plug, cable and DB25 hood.
 - For assembly, use a [soldering iron](https://www.amazon.com/s?k=temperature+controlled+soldering+iron&tag=ki5qhc00-20), [electronics solder](https://www.amazon.com/s?k=electronics+solder+wire+rosin+core&tag=ki5qhc00-20), [flux](https://www.amazon.com/s?k=electronics+soldering+flux+pen&tag=ki5qhc00-20), [flush cutters](https://www.amazon.com/s?k=electronics+flush+cutters&tag=ki5qhc00-20) and a [multimeter](https://www.amazon.com/s?k=digital+multimeter+continuity+buzzer&tag=ki5qhc00-20).
 - Allow room for both plugs in an [insulating enclosure](https://www.amazon.com/s?k=ABS+electronics+project+box&tag=ki5qhc00-20). Use [M3 nylon hardware](https://www.amazon.com/s?k=M3+nylon+standoffs+screws+nuts+kit&tag=ki5qhc00-20).
 
@@ -118,25 +120,6 @@ Dry-fit one board before soldering a batch.
 | JP2 | Closed | Unity TX gain. Open for about 2× AC gain if needed. |
 | JP3 | Open | Fit one shunt after checking the radio input. DATA–TX (1–2) for data level or TX–MIC (2–3) for mic level. |
 | JP4 (PTT EN) | Open | Enables USB keying. Fit only for the isolated test below, then remove until ready to transmit. |
-
-</details>
-
-<details>
-<summary><strong>Radio wiring and TK-790 pinout</strong></summary>
-
-J2 is a six-pin Mini-DIN. J5 duplicates its contacts. Use one connection at a time. Verify contact numbers by continuity, since the solder side mirrors the mating face. Check the radio’s audio levels, PTT voltage and sink current before connecting.
-
-| J2 or J5 | Signal | TK-790 DB25 example |
-|---|---|---|
-| 1 | TX audio to radio | 13 |
-| 2 | Radio common (RG) | 7 |
-| 3 | Active-low PTT | 2 (AI1) |
-| 5 | RX audio from radio | 17 (AFO) |
-| 4, 6 | Unused | Leave open |
-
-**Kenwood TK-790.** Check the radio split first. 144.390 MHz is below the K split’s 148 MHz lower limit. Use male plugs at both ends. Back up the radio settings, program AI1 for active-low External PTT and set a short transmit timeout. Close JP1. Verify the [DB25 pinout](https://www.repeater-builder.com/kenwood/pdfs/tk-790-svc-man-2001.pdf#page=76) and [input selection](https://www.repeater-builder.com/kenwood/pdfs/tk-790-svc-man-2001.pdf#page=20). R641 alone selects DATA. R640 alone selects MIC. Never feed data level into a mic input.
-
-**Floating speaker outputs, including the proposed TH-9800 harness.** Open JP1. Use both J3 pins for the two speaker wires with appropriate external attenuation. Leave J2 and J5 pin 5 unused. Never ground either speaker wire. Verify the radio’s mic and PTT wiring separately. This harness is untested.
 
 </details>
 
