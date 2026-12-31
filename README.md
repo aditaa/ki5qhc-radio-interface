@@ -14,36 +14,71 @@ On GitHub, choose **Code → Download ZIP**. Extract the project and open `order
 |---|---|---|
 | PCB | [Gerbers](order/A5-Gain-Gerbers.zip) | 90 × 73 mm, two layers |
 | JLCPCB Economic assembly | [BOM](order/A5-Gain-BOM.csv) and [CPL](order/A5-Gain-CPL.csv) | Top only, 24 part types, 43 placements per board |
-| Hand assembly | [LCSC import](order/A5-LCSC-5.csv) | Five boards, including pack minimums |
+| Hand assembly | [Amazon parts list (paid links)](#build-guide) or [LCSC import](order/A5-LCSC-5.csv) | Five part types · LCSC file covers five boards |
 
 **[KiCad source ZIP](A5-Gain-Source.zip)** · Open `hardware/Radio.kicad_pro` after extraction. See `docs/` for the schematic and Dire Wolf example, `tools/` for rebuild instructions.
 
 ## Build guide
 
 <details>
-<summary><strong>Parts, cables and optional affiliate links</strong></summary>
+<summary><strong>Amazon parts for hand assembly, cables and tools (paid links)</strong></summary>
 
-### Parts to solder by hand
+**Amazon US searches · paid links.** As an Amazon Associate I earn from qualifying purchases.
 
-The [LCSC import](order/A5-LCSC-5.csv) covers five boards, including pack minimums. Check current prices and availability. For substitutes, compare the footprints in the source ZIP with the seller’s drawings, especially the two USB shield stakes and three Mini-DIN tabs.
+For a board with the surface-mount parts installed, you only need the five rows below. Check the seller’s drawings before ordering. Both sockets mount at right angles. J1 needs two shield stakes 12.04 mm apart. J2 needs three shell tabs with the outer pair 13.7 mm apart.
 
-**Amazon links are paid links.** As an Amazon Associate I earn from qualifying purchases.
+| Location | Amazon US search | Reference part | 1 board | 5 boards | LCSC |
+| --- | --- | --- | --- | --- | --- |
+| J1 | [USB-B socket](https://www.amazon.com/s?k=USB+2.0+type+B+female+right+angle+4+pin+PCB+through+hole+socket&tag=ki5qhc00-20) | BF 90 | 1 | 5 | [C456014](https://www.lcsc.com/product-detail/C456014.html) |
+| J2 | [6-pin Mini-DIN socket](https://www.amazon.com/s?k=6+pin+Mini+DIN+female+right+angle+PCB+mount+shielded+socket+PS2&tag=ki5qhc00-20) | DS1093-01-PN60 | 1 | 5 | [C77848](https://www.lcsc.com/product-detail/C77848.html) |
+| RV1, RV2 | [10 kΩ trimmer](https://www.amazon.com/s?k=3296W-1-103+10K+multi+turn+trimmer+top+adjust&tag=ki5qhc00-20) | 3296W-1-103 | 2 | 10 | [C118954](https://www.lcsc.com/product-detail/C118954.html) |
+| JP1–JP4 | [40-pin breakaway header](https://www.amazon.com/s?k=2.54mm+40+pin+single+row+straight+male+breakaway+header&tag=ki5qhc00-20) | 2.54 mm straight male | 9 pins | 2 strips | [C2977586](https://www.lcsc.com/product-detail/C2977586.html) |
+| JP1–JP4 | [2-pin jumper cap](https://www.amazon.com/s?k=2.54mm+2+pin+jumper+caps+shunts&tag=ki5qhc00-20) | M254D-02-065-B | 4 | 20 | [C2998928](https://www.lcsc.com/product-detail/C2998928.html) |
 
-| Part | Per board | Buy for 5 | LCSC | Amazon US search |
-|---|---:|---:|---|---|
-| J1 · USB-B, BF 90 | 1 | 5 | [C456014](https://www.lcsc.com/product-detail/C456014.html) | [USB-B socket](https://www.amazon.com/s?k=USB+2.0+type+B+female+right+angle+4+pin+PCB+through+hole+socket&tag=ki5qhc00-20) |
-| J2 · Mini-DIN 6, DS1093-01-PN60 | 1 | 5 | [C77848](https://www.lcsc.com/product-detail/C77848.html) | [6-pin Mini-DIN socket](https://www.amazon.com/s?k=6+pin+mini+DIN+female+right+angle+PCB+mount+shielded+socket&tag=ki5qhc00-20) |
-| RV1, RV2 · 10 kΩ, 3296W-1-103 | 2 | 10 | [C118954](https://www.lcsc.com/product-detail/C118954.html) | [10 kΩ trimmers](https://www.amazon.com/s?k=3296W-1-103+10K+multi+turn+trimmer+top+adjust&tag=ki5qhc00-20) |
-| JP1–JP4 · 40-pin header strip | 9 pins | 5 | [C2977586](https://www.lcsc.com/product-detail/C2977586.html) | [Breakaway headers](https://www.amazon.com/s?k=2.54mm+40+pin+single+row+straight+male+breakaway+header&tag=ki5qhc00-20) |
-| Jumper caps, M254D-02-065-B | 4 | 50 | [C2998928](https://www.lcsc.com/product-detail/C2998928.html) | [Jumper caps](https://www.amazon.com/s?k=2.54mm+2+pin+jumper+caps+shunts&tag=ki5qhc00-20) |
+Quantities above cover the build. Two 40-pin strips supply the 45 pins needed for five boards. The [LCSC import](order/A5-LCSC-5.csv) includes extra strips and caps for pack minimums.
 
-Use right-angle sockets, top-adjust trimmers and 2.54 mm shunts.
+### Cables, tools and mounting
 
-### Cables and tools
+- Reuse a printer data cable or choose [USB-A to USB-B](https://www.amazon.com/s?k=USB+A+to+USB+B+printer+data+cable&tag=ki5qhc00-20) or [USB-C to USB-B](https://www.amazon.com/s?k=USB+C+to+USB+B+printer+data+cable&tag=ki5qhc00-20).
+- For the TK-790 harness, use a [6-pin Mini-DIN male plug](https://www.amazon.com/s?k=6+pin+mini+DIN+male+plug+solder+connector+hood&tag=ki5qhc00-20), [DB25 male plug and hood](https://www.amazon.com/s?k=DB25+male+solder+cup+connector+with+hood&tag=ki5qhc00-20) and [shielded cable](https://www.amazon.com/s?k=4+conductor+shielded+stranded+audio+cable&tag=ki5qhc00-20). Check the pinout below.
+- For assembly, use a [soldering iron](https://www.amazon.com/s?k=temperature+controlled+soldering+iron&tag=ki5qhc00-20), [electronics solder](https://www.amazon.com/s?k=electronics+solder+wire+rosin+core&tag=ki5qhc00-20), [flux](https://www.amazon.com/s?k=electronics+soldering+flux+pen&tag=ki5qhc00-20), [flush cutters](https://www.amazon.com/s?k=electronics+flush+cutters&tag=ki5qhc00-20) and a [multimeter](https://www.amazon.com/s?k=digital+multimeter+continuity+buzzer&tag=ki5qhc00-20).
+- Allow room for both plugs in an [insulating enclosure](https://www.amazon.com/s?k=ABS+electronics+project+box&tag=ki5qhc00-20). Use [M3 nylon hardware](https://www.amazon.com/s?k=M3+nylon+standoffs+screws+nuts+kit&tag=ki5qhc00-20).
 
-Supply your own cables. Reuse a USB-B printer data cable or choose [USB-A to USB-B](https://www.amazon.com/s?k=USB+A+to+USB+B+printer+data+cable&tag=ki5qhc00-20) or [USB-C to USB-B](https://www.amazon.com/s?k=USB+C+to+USB+B+printer+data+cable&tag=ki5qhc00-20). Check the radio pinout before making a harness.
+</details>
 
-For assembly, use a [temperature-controlled soldering iron](https://www.amazon.com/s?k=temperature+controlled+soldering+iron&tag=ki5qhc00-20), solder, flux, cutters and a [multimeter with continuity mode](https://www.amazon.com/s?k=digital+multimeter+continuity+buzzer&tag=ki5qhc00-20). Check fit with both plugs attached before buying an [insulating project box](https://www.amazon.com/s?k=ABS+electronics+project+box&tag=ki5qhc00-20).
+<details>
+<summary><strong>Optional Amazon searches for all 24 surface-mount parts (paid links)</strong></summary>
+
+**Amazon US searches · paid links.** As an Amazon Associate I earn from qualifying purchases.
+
+Skip this list if you order assembled boards. These searches are for repairs or self-assembly. Match the manufacturer part number, package and ratings before buying. Search results can include incompatible parts. Leave R19 empty.
+
+| Location | Per board | Amazon US search | Manufacturer part number |
+| --- | --- | --- | --- |
+| U1 | 1 | [USB audio · LQFP-48](https://www.amazon.com/s?k=CM108B+LQFP+48+USB+audio+IC&tag=ki5qhc00-20) | CM108B |
+| D1, D2 | 2 | [ESD diode · SOD-323](https://www.amazon.com/s?k=H5VSD3B+SOD-323+TVS+diode&tag=ki5qhc00-20) | H5VSD3B |
+| C1, C7, C8, C15, C10 | 5 | [1 µF · 0603](https://www.amazon.com/s?k=1uF+0603+SMD+ceramic+capacitor+50V&tag=ki5qhc00-20) | CL10A105KB8NNNC |
+| C3 | 1 | [10 µF · 0603](https://www.amazon.com/s?k=10uF+0603+SMD+ceramic+capacitor+10V&tag=ki5qhc00-20) | CL10A106KP8NNNC |
+| C2, C4, C5, C16, C12 | 5 | [100 nF · 0603](https://www.amazon.com/s?k=100nF+0603+SMD+ceramic+capacitor+50V&tag=ki5qhc00-20) | CC0603KRX7R9BB104 |
+| C6, C9, C11, C14 | 4 | [4.7 µF · 0805](https://www.amazon.com/s?k=4.7uF+0805+SMD+ceramic+capacitor+25V&tag=ki5qhc00-20) | CL21A475KAQNNNE |
+| R15, R16, R7 | 3 | [47 Ω · 0603](https://www.amazon.com/s?k=47+ohm+0603+SMD+resistor&tag=ki5qhc00-20) | 0603WAF470JT5E |
+| R17, R18 | 2 | [220 Ω · 0603](https://www.amazon.com/s?k=220+ohm+0603+SMD+resistor&tag=ki5qhc00-20) | 0603WAF2200T5E |
+| FB1 | 1 | [Ferrite bead · 0805](https://www.amazon.com/s?k=GZ2012D601TF+0805+ferrite+bead&tag=ki5qhc00-20) | GZ2012D601TF |
+| T1, T2 | 2 | [Audio transformer](https://www.amazon.com/s?k=HanRun+HR228434+audio+transformer&tag=ki5qhc00-20) | HR228434 |
+| U2 | 1 | [Op amp · SOIC-8](https://www.amazon.com/s?k=MCP6002T-I%2FSN+SOIC+8&tag=ki5qhc00-20) | MCP6002T-I/SN |
+| R3, R4 | 2 | [100 kΩ · 0603](https://www.amazon.com/s?k=100k+ohm+0603+SMD+resistor&tag=ki5qhc00-20) | 0603WAF1003T5E |
+| R5, R6, R8 | 3 | [10 kΩ · 0603](https://www.amazon.com/s?k=10k+ohm+0603+SMD+resistor&tag=ki5qhc00-20) | 0603WAF1002T5E |
+| C13 | 1 | [10 µF · 0805](https://www.amazon.com/s?k=10uF+0805+SMD+ceramic+capacitor+25V&tag=ki5qhc00-20) | CL21A106KAYNNNE |
+| R9 | 1 | [100 Ω · 0603](https://www.amazon.com/s?k=100+ohm+0603+SMD+resistor&tag=ki5qhc00-20) | 0603WAF1000T5E |
+| U3 | 1 | [Optocoupler · SMD](https://www.amazon.com/s?k=LTV-817S-TA1-C+SMD+optocoupler&tag=ki5qhc00-20) | LTV-817S-TA1-C |
+| Q1 | 1 | [NPN · SOT-23](https://www.amazon.com/s?k=MMBT3904+SOT-23+NPN+transistor&tag=ki5qhc00-20) | MMBT3904(RANGE:100-300) |
+| R10 | 1 | [4.7 kΩ · 0603](https://www.amazon.com/s?k=4.7k+ohm+0603+SMD+resistor&tag=ki5qhc00-20) | 0603WAF4701T5E |
+| R11 | 1 | [47 kΩ · 0603](https://www.amazon.com/s?k=47k+ohm+0603+SMD+resistor&tag=ki5qhc00-20) | 0603WAF4702T5E |
+| R12 | 1 | [470 Ω · 0603](https://www.amazon.com/s?k=470+ohm+0603+SMD+resistor&tag=ki5qhc00-20) | 0603WAF4700T5E |
+| R13 | 1 | [1 kΩ · 0603](https://www.amazon.com/s?k=1k+ohm+0603+SMD+resistor&tag=ki5qhc00-20) | 0603WAF1001T5E |
+| R14 | 1 | [2.2 kΩ · 0603](https://www.amazon.com/s?k=2.2k+ohm+0603+SMD+resistor&tag=ki5qhc00-20) | 0603WAF2201T5E |
+| D3 | 1 | [TX LED · 0805](https://www.amazon.com/s?k=NCD0805R1+0805+red+LED&tag=ki5qhc00-20) | NCD0805R1 |
+| D4 | 1 | [Power LED · 0805](https://www.amazon.com/s?k=KT-0805G+0805+green+LED&tag=ki5qhc00-20) | KT-0805G |
 
 </details>
 
