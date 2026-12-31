@@ -79,9 +79,17 @@ with zipfile.ZipFile(root/d/(stem+'-Gerbers.zip')) as f:
   hits[group.split('*')[0]]+=group.split('%TD*%')[0].count('D03*')
  assert hits==Counter(r for r,i in pins if r in refs) and sum(hits.values())==joints,(hits,joints)
  assert all(f'X47094500Y-{y}D03*' in paste for y in (19460000,24540000,44460000,49540000))
-with (root/'docs/hand.csv').open(encoding='utf8') as f:
- loose=[[a['ID'],a['Buy for 5']] for a in csv.DictReader(f)]
-assert rows(d/'A5-LCSC-5.csv')==[['LCSC Part Number','Quantity']]+loose
+# Compare the guide's five-board quantities and supplier links with the import.
+guide=(root/'docs/sourcing.md').read_text(encoding='utf8')
+loose=[]
+for line in guide.splitlines():
+ if not line.startswith('|') or 'lcsc.com/product-detail/' not in line:continue
+ _,_,qty,link,_=[cell.strip() for cell in line.strip('|').split('|')]
+ code=re.fullmatch(r'\[(C\d+)\]\(https://www\.lcsc\.com/product-detail/\1\.html\)',link)
+ assert code and qty.isdigit() and int(qty)>0,line
+ loose.append([code[1],qty])
+header,*order=rows(d/'A5-LCSC-5.csv')
+assert header==['LCSC Part Number','Quantity'] and len(loose)==5 and sorted(order)==sorted(loose)
 print('LCSC order matches',len(loose),'hand part lines for five boards')
 if '--rebuild' in sys.argv:
  for suffix in ('-BOM.csv','-CPL.csv','-Gerbers.zip'):

@@ -7,7 +7,7 @@ Copyright 2026 KI5QHC contributors, to the extent copyright applies.
 | Material | Terms |
 |---|---|
 | Original electronic design, KiCad files, hardware tables, schematics, board plot, manufacturing data, cable wiring design and hand BOM | [CERN-OHL-S-2.0](LICENSES/CERN-OHL-S-2.0.txt) |
-| Original software, cost calculator and example configuration | [GPL-3.0-or-later](LICENSES/GPL-3.0-or-later.txt) |
+| Original software and example configuration | [GPL-3.0-or-later](LICENSES/GPL-3.0-or-later.txt) |
 | Original instructional prose, README and test documentation | [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt) |
 
 The generated hardware design is covered by CERN-OHL-S-2.0. The license texts are reproduced from the [SPDX license list](https://github.com/spdx/license-list-data/tree/main/text) under their respective terms.

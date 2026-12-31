@@ -1,7 +1,0 @@
-Build,Boards,Catalog SMT estimate,Factory joints,Factory USD,LCSC estimate,Total before extras,Per kit,Factory basis
-Gain,5,39.927,725,58.1485,5.842,63.9905,12.7981,Prior quote + estimated C3 change
-Gain,10,71.5245,1450,97.6945,9.488,107.1825,10.71825,Estimate
-Gain,15,99.647,2175,130.977,13.9685,144.9455,9.66303,Estimate
-Gain,25,164.712,3625,206.362,20.6165,226.9785,9.07914,Estimate
-Gain,30,187.1945,4350,234.0045,23.31,257.3145,8.57715,Estimate
-Gain,50,282.9121,7250,350.3621,37.161,387.5231,7.75046,Estimate
