@@ -2,7 +2,7 @@
 
 [DigiDIN A5 Gain build guide](../README.md#build-guide) · [Board photo](../docs/Top.png)
 
-[Kenwood TK-790](#kenwood-tk-790) · [TYT TH-9800](#tyt-th-9800)
+[Kenwood TK-790](#kenwood-tk-790) · [TYT TH-9800](#tyt-th-9800) · [Baofeng UV-5R](#baofeng-uv-5r)
 
 ## Kenwood TK-790
 
@@ -98,6 +98,44 @@ Count the contacts on the **original hand mic** first. This guide covers six con
 3. Insulate unused wires individually, including any supply lead. With the radio and USB disconnected, plug the Mini-DIN insert into J2. Match each solder terminal by continuity to the J5 pads marked **1 TX**, **2 RG** and **3 PTT**. Unplug before soldering.
 4. Put the capacitor in the TX wire to block any mic bias from reaching R9 (100 Ω to RG in MIC mode). Check each side separately. The capacitor should block steady DC. Verify RG and PTT end to end and check that PTT is open to RG.
 5. Unplug both radio leads. Run the [off-radio PTT test](../README.md#build-guide) and remove the test battery and JP4. Verify the PTT voltage and sink current for your radio before connecting it. With power off, set **JP1 open, JP2 closed, JP3 on 2–3 (MIC)** and RV2 at minimum. Reconnect both leads with a rated 50 Ω dummy load on the radio. Use low power and a short timeout. Fit JP4 last. Confirm key and release, then adjust RV2 while measuring deviation.
+
+## Baofeng UV-5R
+
+**Prototype · bench testing pending.** One cable connects DigiDIN J2 to the UV-5R’s Kenwood K1 speaker/mic jack for 1200-baud APRS with hardware PTT. Leave J3 unused. The capacitor and both resistors go in the cable.
+
+> **Keep the two plug sleeves separate.** The 3.5 mm sleeve is PTT. Connecting it to the 2.5 mm sleeve can hold the radio in transmit even with JP4 removed. Turn the radio off before inserting or removing the plug.
+
+### UV-5R parts
+
+**Amazon US paid links.** As an Amazon Associate I earn from qualifying purchases.
+
+- One [6-pin Mini-DIN male plug](https://www.amazon.com/dp/B0DXV4X3YP?tag=ki5qhc00-20) (select **6 Pin**) and one [UV-5R K1 speaker/mic pigtail](https://www.amazon.com/s?k=Baofeng+UV-5R+Kenwood+K1+2+pin+speaker+mic+repair+cable+bare+wire&tag=ki5qhc00-20). Choose a passive lead with separate wires for all four signals below. Avoid USB programming cables and listen-only leads.
+- One [1 µF nonpolar film capacitor](https://www.amazon.com/s?k=1uF+50V+polyester+film+capacitor+through+hole&tag=ki5qhc00-20) rated at least 25 V, one [4.7 kΩ resistor](https://www.amazon.com/s?k=4.7k+ohm+1%25+quarter+watt+metal+film+resistor&tag=ki5qhc00-20) and one [470 Ω resistor](https://www.amazon.com/s?k=470+ohm+1%25+quarter+watt+metal+film+resistor&tag=ki5qhc00-20). Use ¼ W, 1% resistors.
+- [Heat-shrink tubing](https://www.amazon.com/s?k=small+diameter+heat+shrink+tubing+assortment&tag=ki5qhc00-20) and a [multimeter](https://www.amazon.com/s?k=digital+multimeter+continuity+buzzer&tag=ki5qhc00-20) for continuity and resistance checks.
+
+### Wire the K1 cable
+
+Disconnect USB and the radio. Remove the jumpers. Identify each pigtail wire by continuity against the [K1 pinout](https://esp32idf-aprs.readthedocs.io/en/latest/en/hardware.html#baofeng-uv-5r-and-k-plug-hts). The tip is the end, the ring is the middle contact and the sleeve is nearest the cable. Ignore wire colors. Insert the loose Mini-DIN into J2 and match its solder terminals to the labeled J5 pads with the meter. Unplug before soldering.
+
+```text
+UV-5R K1                                     DigiDIN J2
+3.5 mm ring    MIC   ───[1 µF film]───────── 1 TX
+3.5 mm sleeve  PTT   ─────────────────────── 3 PTT
+2.5 mm tip     SPK   ───[4.7 kΩ]──┬───────── 5 RX
+                                  │
+                               [470 Ω]
+                                  │
+2.5 mm sleeve  GND   ─────────────┴───────── 2 RG
+```
+
+The capacitor blocks mic bias. The 470 Ω resistor goes **between J2 pins 5 and 2**, after the 4.7 kΩ resistor. This reduces speaker voltage about 11:1 before the board loads the divider. Leave the 3.5 mm tip, 2.5 mm ring, J2 pins 4 and 6 and the Mini-DIN shell unconnected. Insulate spare wires separately and strain-relieve the splice.
+
+### Check and test the UV-5R
+
+1. **Cable alone, both ends unplugged.** Check continuity from each sleeve to its own J2 pin. The sleeves must read open to each other, even when flexed. Expect about 4.7 kΩ from the speaker tip to pin 5, 470 Ω from pin 5 to pin 2 and 5.17 kΩ from the speaker tip to its sleeve. The mic path to pin 1 should block steady DC. Check for unintended shorts before connecting either end.
+2. **Check PTT off the radio.** Unplug both TH-9800 leads if fitted. Close JP1 and JP2. Leave JP3 and JP4 open. Run the [first power and off-radio PTT checks](../README.md#build-guide), then remove the test battery and JP4. With USB disconnected and only J2 plugged in, confirm the sleeves still read open to each other.
+3. **Receive first.** Disable VOX and battery save on the UV-5R. Switch it off, fully seat the K1 plug and leave JP3 and JP4 open. Start with RV1 and radio volume low. Raise them gradually until Dire Wolf decodes known packets. Mark the volume setting.
+4. **Transmit test.** Verify the radio’s PTT voltage and current against U3’s switching capability. Use low power, a short transmit timeout and a rated 50 Ω dummy load. Power down, set JP3 to **2–3 (MIC)**, turn RV2 to minimum and fit JP4 last. Enable CM108 PTT in Dire Wolf. Check for no transmission at startup and prompt release after each key. Raise RV2 gradually while checking deviation and decoding on a second receiver. If the radio stays keyed, switch it off immediately and recheck the sleeves.
 
 ## Other radios
 

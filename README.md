@@ -28,6 +28,7 @@ On GitHub, choose **Code → Download ZIP**. Extract the project and open `order
 |---|---|---|---|
 | [Kenwood TK-790](cables/README.md#kenwood-tk-790) | Rear DB25 to J2 | Same cable | Closed |
 | [TYT TH-9800](cables/README.md#tyt-th-9800) | Rear EXT SP to J3 through attenuator | J2 to verified six-contact mic jack | **Open** |
+| [Baofeng UV-5R](cables/README.md#baofeng-uv-5r) | K1 speaker to J2 through attenuator | Same cable · MIC mode | Closed |
 
 **Switching radios?** Power down and unplug both TH-9800 leads before closing JP1. Neither speaker wire may be grounded.
 
@@ -51,7 +52,7 @@ Quantities above cover the build. Two 40-pin strips supply the 45 pins needed fo
 ### Cables, tools and mounting
 
 - Reuse a printer data cable or choose [USB-A to USB-B](https://www.amazon.com/s?k=USB+A+to+USB+B+printer+data+cable&tag=ki5qhc00-20) or [USB-C to USB-B](https://www.amazon.com/s?k=USB+C+to+USB+B+printer+data+cable&tag=ki5qhc00-20).
-- See the [TK-790 parts list](cables/README.md#parts-for-one-cable) or [TH-9800 parts list](cables/README.md#th-9800-parts). The TH-9800 needs a separate floating speaker lead at J3 with **JP1 open**.
+- Cable parts for [TK-790](cables/README.md#parts-for-one-cable), [TH-9800](cables/README.md#th-9800-parts) and [UV-5R](cables/README.md#uv-5r-parts). The TH-9800 needs a separate floating speaker lead at J3 with **JP1 open**.
 - For assembly, use a [soldering iron](https://www.amazon.com/s?k=temperature+controlled+soldering+iron&tag=ki5qhc00-20), [electronics solder](https://www.amazon.com/s?k=electronics+solder+wire+rosin+core&tag=ki5qhc00-20), [flux](https://www.amazon.com/s?k=electronics+soldering+flux+pen&tag=ki5qhc00-20), [flush cutters](https://www.amazon.com/s?k=electronics+flush+cutters&tag=ki5qhc00-20) and a [multimeter](https://www.amazon.com/s?k=digital+multimeter+continuity+buzzer&tag=ki5qhc00-20).
 - Allow room for both plugs in an [insulating enclosure](https://www.amazon.com/s?k=ABS+electronics+project+box&tag=ki5qhc00-20). Use [M3 nylon hardware](https://www.amazon.com/s?k=M3+nylon+standoffs+screws+nuts+kit&tag=ki5qhc00-20).
 
@@ -139,7 +140,7 @@ Dry-fit one board before soldering a batch.
 
 **Receive on Linux or Raspberry Pi**
 
-1. From the extracted `A5-Gain` folder, run `arecord -l` and `aplay -l` to find the USB card. For either radio, copy `docs/tk790.conf` to `rx.conf`. The example starts in receive-only mode.
+1. From the extracted `A5-Gain` folder, run `arecord -l` and `aplay -l` to find the USB card. Copy `docs/tk790.conf` to `rx.conf` for any of the listed radios. The example starts in receive-only mode.
 2. Edit `rx.conf`. Set your callsign and `ADEVICE` (for example, `plughw:2,0` for card 2, device 0). Leave PTT disabled. Turn off mic boost, automatic gain and loopback.
 3. Run `direwolf -c rx.conf`. Feed known packets into RX and raise RV1 from minimum until packets decode cleanly.
 
