@@ -20,7 +20,14 @@ On GitHub, choose **Code → Download ZIP**. Extract the project and open `order
 
 ## Build guide
 
-**[Radio cables and wiring](cables/README.md)** · [Kenwood TK-790](cables/README.md#kenwood-tk-790) · [TYT TH-9800](cables/README.md#tyt-th-9800)
+**[Radio cables and wiring](cables/README.md)**
+
+| Radio and wiring | Receive audio | Transmit audio and PTT | JP1 |
+|---|---|---|---|
+| [Kenwood TK-790](cables/README.md#kenwood-tk-790) | Rear DB25 to J2 | Same cable | Closed |
+| [TYT TH-9800](cables/README.md#tyt-th-9800) | Rear EXT SP to J3 through attenuator | J2 to verified six-contact mic jack | **Open** |
+
+**Switching radios?** Power down and unplug both TH-9800 leads before closing JP1. Neither speaker wire may be grounded.
 
 <details>
 <summary><strong>Amazon parts for hand assembly, cables and tools (paid links)</strong></summary>
@@ -130,7 +137,7 @@ Dry-fit one board before soldering a batch.
 
 **Receive on Linux or Raspberry Pi**
 
-1. From the extracted `A5-Gain` folder, run `arecord -l` and `aplay -l` to find the USB card. Copy `docs/tk790.conf` to `rx.conf`.
+1. From the extracted `A5-Gain` folder, run `arecord -l` and `aplay -l` to find the USB card. For either radio, copy `docs/tk790.conf` to `rx.conf`. The example starts in receive-only mode.
 2. Edit `rx.conf`. Set your callsign and `ADEVICE` (for example, `plughw:2,0` for card 2, device 0). Leave PTT disabled. Turn off mic boost, automatic gain and loopback.
 3. Run `direwolf -c rx.conf`. Feed known packets into RX and raise RV1 from minimum until packets decode cleanly.
 

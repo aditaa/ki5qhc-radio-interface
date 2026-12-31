@@ -53,7 +53,7 @@ DB25 male · solder side facing you · wide row on top
 
 **Prototype for the six-contact mic jack.** Use two separate leads. Connect **J2** to the front mic jack for transmit audio and PTT. The rear EXT SP jack feeds receive audio to **J3**. You can build and test the receive lead first.
 
-> **Keep JP1 open whenever the speaker lead is attached.** The [TYT manual, page 8](https://s3.image.ro.s3.amazonaws.com/download/TH-9800_manual.pdf#page=8) describes a bridge-tied load (BTL). Both speaker wires are driven. Never connect either to mic ground, RG, USB ground, a grounded scope clip or a metal case. Unplug the speaker lead before switching back to a common-ground radio.
+> **Keep JP1 open whenever the speaker lead is attached.** The [TYT manual, page 8](https://s3.amazonaws.com/s3.image.ro/download/TH-9800_manual.pdf#page=8) describes a bridge-tied load (BTL). Both speaker wires are driven. Never connect either to mic ground, RG, USB ground, a grounded scope clip or a metal case. Unplug the speaker lead before switching back to a common-ground radio.
 
 ### TH-9800 parts
 
