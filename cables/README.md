@@ -1,12 +1,12 @@
-# A5 Gain radio cables
+# DigiDIN radio cables
 
-[Back to the build guide](../README.md#build-guide) · [Board photo](../docs/Top.png)
+[DigiDIN A5 Gain build guide](../README.md#build-guide) · [Board photo](../docs/Top.png)
 
 [Kenwood TK-790](#kenwood-tk-790) · [TYT TH-9800](#tyt-th-9800)
 
 ## Kenwood TK-790
 
-Build a four-wire cable from **A5 Gain J2** to the **rear DB25 accessory socket** for 1200-baud packet. Both cable ends are male. This wiring has been checked against the design and service manual. Bench testing is pending.
+Build a four-wire cable from **DigiDIN J2** to the **rear DB25 accessory socket** for 1200-baud packet. Both cable ends are male. This wiring has been checked against the design and service manual. Bench testing is pending.
 
 ### Parts for one cable
 
@@ -68,7 +68,7 @@ DB25 male · solder side facing you · wide row on top
 Disconnect USB and radio power. Remove JP1, JP3 and JP4. Close JP2. On the board, find **BTL RX** below the Mini-DIN socket. The upper square pad is J3 pin 1 (+). The lower oval pad is pin 2 (−).
 
 ```text
-TH-9800 EXT SP                         A5 Gain
+TH-9800 EXT SP                         DigiDIN
 Tip    ────[4.7 kΩ]────┬───────────── J3.1  RXIN  (+)
                        │
                     [470 Ω]
@@ -86,7 +86,7 @@ Place the 470 Ω resistor **across the pair on the J3 side** of the two series r
 
 Count the contacts on the **original hand mic** first. This guide covers six contacts only. The manual mentions eight, and [a TH-9800 owner reports a wiring difference](https://forum.digirig.net/t/cable-for-tyt-9800/748). Treat the [reported RJ12 numbers](https://unleashedbbs.com/hamradio/packet-node) as a cross-check. **Never short unknown radio pins to find PTT.**
 
-| A5 Gain J2 | Wire to verified mic contact | Reported RJ12 number |
+| DigiDIN J2 | Wire to verified mic contact | Reported RJ12 number |
 |---|---|---|
 | 1 · TX | Through the 1 µF capacitor in series to MIC | 5 |
 | 2 · RG | Mic ground | 4 |

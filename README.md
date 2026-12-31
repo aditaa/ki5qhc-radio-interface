@@ -1,8 +1,10 @@
-# KI5QHC Radio Interface · A5 Gain
+# DigiDIN · USB audio and PTT interface for packet radio
 
-**1200-baud APRS and packet radio** over one USB cable. A5 Gain provides isolated audio and push-to-talk (PTT) for a PC or Raspberry Pi running [Dire Wolf](https://github.com/wb2osz/direwolf).
+Open hardware by **KI5QHC** · **A5 Gain** revision · Prototype awaiting bench tests
 
-**Prototype awaiting bench tests.** Fit U2, leave R19 empty and keep JP4 (PTT EN) open until the off-radio test.
+DigiDIN connects a PC or Raspberry Pi to a radio for **1200-baud APRS and packet radio** with [Dire Wolf](https://github.com/wb2osz/direwolf). One USB cable carries audio and push-to-talk (PTT). The board isolates both audio paths and PTT, with separate receive and transmit level controls.
+
+**Fit U2**, leave R19 empty and keep JP4 (PTT EN) open until the off-radio test.
 
 ## Order files
 
@@ -16,7 +18,7 @@ On GitHub, choose **Code → Download ZIP**. Extract the project and open `order
 | JLCPCB Economic assembly | [BOM](order/A5-Gain-BOM.csv) and [CPL](order/A5-Gain-CPL.csv) | Top only, 24 part types, 43 placements per board |
 | Hand assembly | [Amazon parts list (paid links)](#build-guide) or [LCSC import](order/A5-LCSC-5.csv) | Five part types · LCSC file covers five boards |
 
-**[KiCad source ZIP](A5-Gain-Source.zip)** · Open `hardware/Radio.kicad_pro` after extraction. See `docs/` for the schematic and Dire Wolf example, `tools/` for rebuild instructions.
+**[DigiDIN KiCad source ZIP](A5-Gain-Source.zip)** · Open `hardware/Radio.kicad_pro` after extraction. See `docs/` for the schematic and Dire Wolf example, `tools/` for rebuild instructions.
 
 ## Build guide
 
@@ -151,11 +153,11 @@ Dry-fit one board before soldering a batch.
 
 </details>
 
-[<img src="docs/Top.png" width="480" alt="A5 Gain board viewed from above, USB-B at upper left and Mini-DIN at upper right">](docs/Top.png)
+[<img src="docs/Top.png" width="480" alt="DigiDIN A5 Gain board viewed from above, USB-B at upper left and Mini-DIN at upper right">](docs/Top.png)
 
 ## Open source
 
-You can build, modify and sell A5 Gain. Retain notices and share the matching source.
+You can build, modify and sell DigiDIN. Retain notices and share the matching source.
 
 [Hardware · CERN-OHL-S-2.0](https://spdx.org/licenses/CERN-OHL-S-2.0.html) · [Software · GPL-3.0-or-later](https://spdx.org/licenses/GPL-3.0-or-later.html) · [Documentation · CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
