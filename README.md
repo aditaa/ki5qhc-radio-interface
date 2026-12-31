@@ -8,6 +8,8 @@
 
 On GitHub, choose **Code → Download ZIP**. Extract the project and open `order/`. Leave the Gerbers ZIP intact.
 
+**[Order at JLCPCB (referral)](https://jlcpcb.com/?from=XQKWOSGPEHUX)** · KI5QHC may earn coupons when new customers sign up and place their first order. [Visit JLCPCB without a referral](https://jlcpcb.com/).
+
 | Step | Files | Check |
 |---|---|---|
 | PCB | [Gerbers](order/A5-Gain-Gerbers.zip) | 90 × 73 mm, two layers |
@@ -20,8 +22,6 @@ On GitHub, choose **Code → Download ZIP**. Extract the project and open `order
 
 <details>
 <summary><strong>Parts, cables and optional affiliate links</strong></summary>
-
-Order directly from [JLCPCB](https://jlcpcb.com/) or use the [optional JLCPCB referral](https://jlcpcb.com/?from=XQKWOSGPEHUX). KI5QHC may earn coupons on a new customer’s first order. If using another assembler, verify the part numbers and rotation convention.
 
 ### Parts to solder by hand
 
@@ -54,7 +54,7 @@ For assembly, use a [temperature-controlled soldering iron](https://www.amazon.c
 
 Use 90 × 73 mm, two-layer FR-4, 1.6 mm thickness, 1 oz copper and lead-free HASL. Confirm the shop supports U1’s 0.5 mm pitch.
 
-In the JLCPCB preview, put the USB and Mini-DIN footprints at the top. **The CPL already includes the rotations below.** Verify them again if you change parts or assemblers.
+In the JLCPCB preview, put the USB and Mini-DIN footprints at the top. **The CPL already includes the rotations below.** Recheck part numbers and rotations if you change parts or assemblers.
 
 | Part | CPL | Top view |
 |---|---:|---|
