@@ -20,7 +20,7 @@ On GitHub, choose **Code → Download ZIP**. Extract the project and open `order
 
 ## Build guide
 
-**[Radio cables and wiring](cables/README.md)** · Kenwood TK-790 parts, solder-side diagram and continuity checks.
+**[Radio cables and wiring](cables/README.md)** · [Kenwood TK-790](cables/README.md#kenwood-tk-790) · [TYT TH-9800](cables/README.md#tyt-th-9800)
 
 <details>
 <summary><strong>Amazon parts for hand assembly, cables and tools (paid links)</strong></summary>
@@ -42,7 +42,7 @@ Quantities above cover the build. Two 40-pin strips supply the 45 pins needed fo
 ### Cables, tools and mounting
 
 - Reuse a printer data cable or choose [USB-A to USB-B](https://www.amazon.com/s?k=USB+A+to+USB+B+printer+data+cable&tag=ki5qhc00-20) or [USB-C to USB-B](https://www.amazon.com/s?k=USB+C+to+USB+B+printer+data+cable&tag=ki5qhc00-20).
-- See the [TK-790 cable parts and wiring guide](cables/README.md#kenwood-tk-790) for the six-pin Mini-DIN plug, cable and DB25 hood.
+- See the [TK-790 parts list](cables/README.md#parts-for-one-cable) or [TH-9800 parts list](cables/README.md#th-9800-parts). The TH-9800 needs a separate floating speaker lead at J3 with **JP1 open**.
 - For assembly, use a [soldering iron](https://www.amazon.com/s?k=temperature+controlled+soldering+iron&tag=ki5qhc00-20), [electronics solder](https://www.amazon.com/s?k=electronics+solder+wire+rosin+core&tag=ki5qhc00-20), [flux](https://www.amazon.com/s?k=electronics+soldering+flux+pen&tag=ki5qhc00-20), [flush cutters](https://www.amazon.com/s?k=electronics+flush+cutters&tag=ki5qhc00-20) and a [multimeter](https://www.amazon.com/s?k=digital+multimeter+continuity+buzzer&tag=ki5qhc00-20).
 - Allow room for both plugs in an [insulating enclosure](https://www.amazon.com/s?k=ABS+electronics+project+box&tag=ki5qhc00-20). Use [M3 nylon hardware](https://www.amazon.com/s?k=M3+nylon+standoffs+screws+nuts+kit&tag=ki5qhc00-20).
 
@@ -111,12 +111,12 @@ Dry-fit one board before soldering a batch.
 
 1. Face J1 and J2 toward the same edge. Solder both USB shield stakes and all three Mini-DIN tabs. The USB shell connects to G. Keep the Mini-DIN shell isolated from it.
 2. Fit the 10 kΩ trimmers at RV1 (RX) and RV2 (TX). Check that the center wiper lead fits freely. Start with the resistance from the wiper to the right-hand ground pad near zero.
-3. Cut the 2.54 mm header into three pairs and one triple. Solder the short ends into JP1–JP4. Leave J3 (BTL RX), J4 (KEY/RG) and J5 empty for standard wiring. **Shorting KEY to RG keys the radio even with JP4 removed.**
+3. Cut the 2.54 mm header into three pairs and one triple. Solder the short ends into JP1–JP4. Leave J4 (KEY/RG) and J5 empty. Use J3 (BTL RX) only for a floating speaker lead such as the TH-9800. **Shorting KEY to RG keys the radio even with JP4 removed.**
 4. Use an insulating case and nylon M3 hardware. At the upper-right mounting hole beside J2, keep the screw head or washer at most 6 mm wide. Check plug clearance before tightening.
 
 | Jumper | Start | Function |
 |---|---|---|
-| JP1 | Closed for common-return RX | Connects RX return to RG. Open for a floating speaker pair. |
+| JP1 | TK-790 closed · TH-9800 open | Connects RX return to RG. Open for a floating speaker pair. |
 | JP2 | Closed | Unity TX gain. Open for about 2× AC gain if needed. |
 | JP3 | Open | Fit one shunt after checking the radio input. DATA–TX (1–2) for data level or TX–MIC (2–3) for mic level. |
 | JP4 (PTT EN) | Open | Enables USB keying. Fit only for the isolated test below, then remove until ready to transmit. |

@@ -2,6 +2,8 @@
 
 [Back to the build guide](../README.md#build-guide) · [Board photo](../docs/Top.png)
 
+[Kenwood TK-790](#kenwood-tk-790) · [TYT TH-9800](#tyt-th-9800)
+
 ## Kenwood TK-790
 
 Build a four-wire cable from **A5 Gain J2** to the **rear DB25 accessory socket** for 1200-baud packet. Both cable ends are male. This wiring has been checked against the design and service manual. Bench testing is pending.
@@ -47,8 +49,56 @@ DB25 male · solder side facing you · wide row on top
 5. Before transmitting, verify the [radio input selection](https://www.repeater-builder.com/kenwood/pdfs/tk-790-svc-man-2001.pdf#page=20). R641 alone selects DATA (JP3 pins 1–2). R640 alone selects MIC (JP3 pins 2–3). Leave JP3 open if unsure.
 6. Start RV2 at minimum. Fit JP4 last for transmit testing into a rated dummy load.
 
+## TYT TH-9800
+
+**Prototype for the six-contact mic jack.** Use two separate leads. Connect **J2** to the front mic jack for transmit audio and PTT. The rear EXT SP jack feeds receive audio to **J3**. You can build and test the receive lead first.
+
+> **Keep JP1 open whenever the speaker lead is attached.** The [TYT manual, page 8](https://s3.image.ro.s3.amazonaws.com/download/TH-9800_manual.pdf#page=8) describes a bridge-tied load (BTL). Both speaker wires are driven. Never connect either to mic ground, RG, USB ground, a grounded scope clip or a metal case. Unplug the speaker lead before switching back to a common-ground radio.
+
+### TH-9800 parts
+
+**Amazon US paid links.** As an Amazon Associate I earn from qualifying purchases.
+
+- **Receive** · One [3.5 mm mono TS plug with insulated body](https://www.amazon.com/s?k=3.5mm+mono+TS+male+plastic+shell+solder+plug&tag=ki5qhc00-20), [two-conductor stranded wire](https://www.amazon.com/s?k=26+awg+two+conductor+stranded+insulated+wire&tag=ki5qhc00-20), two [4.7 kΩ resistors](https://www.amazon.com/s?k=4.7k+ohm+1%25+quarter+watt+metal+film+resistor&tag=ki5qhc00-20) and one [470 Ω resistor](https://www.amazon.com/s?k=470+ohm+1%25+quarter+watt+metal+film+resistor&tag=ki5qhc00-20). Use ¼ W, 1% parts. Solder the pair to J3 or fit a [two-pin 2.54 mm header and matching lead](https://www.amazon.com/s?k=2.54mm+2+pin+header+female+jumper+wire+connector&tag=ki5qhc00-20).
+- **Transmit** · One [six-pin Mini-DIN plug](https://www.amazon.com/dp/B0DXV4X3YP?tag=ki5qhc00-20), one [RJ12 6P6C pigtail](https://www.amazon.com/s?k=RJ12+6P6C+male+to+bare+wire+pigtail&tag=ki5qhc00-20) and one [1 µF nonpolar film capacitor rated 25 V or higher](https://www.amazon.com/s?k=1uF+50V+polyester+film+capacitor+through+hole&tag=ki5qhc00-20). A six-wire cord cut in half makes two pigtails. Map each end separately.
+- Cover each splice with [heat-shrink tubing](https://www.amazon.com/s?k=small+diameter+heat+shrink+tubing+assortment&tag=ki5qhc00-20) and strain-relieve both cables. These parts go in the harness and are extra to the board order.
+
+### Receive lead
+
+Disconnect USB and radio power. Remove JP1, JP3 and JP4. Close JP2. On the board, find **BTL RX** below the Mini-DIN socket. The upper square pad is J3 pin 1 (+). The lower oval pad is pin 2 (−).
+
+```text
+TH-9800 EXT SP                         A5 Gain
+Tip    ────[4.7 kΩ]────┬───────────── J3.1  RXIN  (+)
+                       │
+                    [470 Ω]
+                       │
+Sleeve ────[4.7 kΩ]────┴───────────── J3.2  RXRET (−)
+```
+
+Place the 470 Ω resistor **across the pair on the J3 side** of the two series resistors. This starting network gives a 21:1 voltage reduction without a load. The transformer adds further loading. Bench levels are unverified.
+
+1. Before attaching J3, measure about **9.87 kΩ** from tip to sleeve and **470 Ω** across the board end. Each straight path should measure **4.7 kΩ**.
+2. Attach J3. With USB and radio still disconnected, check that neither speaker contact has DC continuity to RG or USB ground. J3 pin 1 shares the RX trace with pin 5 on both J2 and J5. Leave those two pin 5 contacts unwired.
+3. Follow the [build guide](../README.md#build-guide) for first power. Keep the mic lead unplugged. With the radio off, insert the TS plug. Set the volume and RV1 to minimum. Turn on the radio and raise them gradually while decoding known packets. Mark the working volume.
+
+### Microphone and PTT lead
+
+Count the contacts on the **original hand mic** first. This guide covers six contacts only. The manual mentions eight, and [a TH-9800 owner reports a wiring difference](https://forum.digirig.net/t/cable-for-tyt-9800/748). Treat the [reported RJ12 numbers](https://unleashedbbs.com/hamradio/packet-node) as a cross-check. **Never short unknown radio pins to find PTT.**
+
+| A5 Gain J2 | Wire to verified mic contact | Reported RJ12 number |
+|---|---|---|
+| 1 · TX | Through the 1 µF capacitor in series to MIC | 5 |
+| 2 · RG | Mic ground | 4 |
+| 3 · PTT | Active-low PTT | 6 |
+| 4, 5, 6 | Leave open | — |
+
+1. Unplug the original mic. Measure resistance across its contacts while pressing and releasing PTT. Look for a pair that drops to low resistance only while pressed. Hold the two modular plugs side by side with contacts facing the same way. Map each matching pigtail wire by continuity.
+2. Disconnect the radio from its power supply. Keep the stripped wires separate and plug the pigtail into the mic jack. Check which member of the pair connects to the radio’s negative power lead. That is mic ground. Unplug the pigtail. On the reported layout MIC lies between PTT and ground. Verify MIC from the matching mic schematic or trace the mic audio lead. **If any contact is uncertain, stop at receive-only.**
+3. Insulate unused wires individually, including any supply lead. With the radio and USB disconnected, plug the Mini-DIN insert into J2. Match each solder terminal by continuity to the J5 pads marked **1 TX**, **2 RG** and **3 PTT**. Unplug before soldering.
+4. Put the capacitor in the TX wire to block any mic bias from reaching R9 (100 Ω to RG in MIC mode). Check each side separately. The capacitor should block steady DC. Verify RG and PTT end to end and check that PTT is open to RG.
+5. Unplug both radio leads. Run the [off-radio PTT test](../README.md#build-guide) and remove the test battery and JP4. Verify the PTT voltage and sink current for your radio before connecting it. With power off, set **JP1 open, JP2 closed, JP3 on 2–3 (MIC)** and RV2 at minimum. Reconnect both leads with a rated 50 Ω dummy load on the radio. Use low power and a short timeout. Fit JP4 last. Confirm key and release, then adjust RV2 while measuring deviation.
+
 ## Other radios
 
-J5 exposes the same four signals as J2. Use one connection at a time. Verify each radio’s pinout and levels before adapting the cable.
-
-**Floating speaker outputs, including the proposed TH-9800 harness.** Open JP1. Use both J3 pins for the two speaker wires with appropriate external attenuation. Leave J2 and J5 pin 5 unused. Never ground either speaker wire. Verify the radio’s mic and PTT wiring separately. This harness is untested.
+J5 exposes the same four signals as J2. Use one connection at a time. Verify each radio’s pinout and levels before adapting a cable. For floating speaker outputs, keep JP1 open and use both J3 pads with attenuation suitable for that radio.
