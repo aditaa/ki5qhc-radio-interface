@@ -25,6 +25,7 @@ _autosave-*
 
 # Keep the public tree small when unpacking the project locally.
 /A5-Gain/
+/A5-Gain-Source/
 *.zip
 !/A5-Gain-Source.zip
 !/order/A5-Gain-Gerbers.zip

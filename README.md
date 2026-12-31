@@ -1,20 +1,20 @@
 # KI5QHC Radio Interface · A5 Gain
 
-**1200-baud APRS and packet radio over USB.** Connect a computer or Raspberry Pi to a radio with isolated audio, adjustable levels and push-to-talk. Use [Dire Wolf](https://github.com/wb2osz/direwolf) as the software TNC.
+**1200-baud APRS and packet radio** over one USB cable. A5 Gain provides isolated audio and push-to-talk (PTT) for a PC or Raspberry Pi running [Dire Wolf](https://github.com/wb2osz/direwolf).
 
-**Prototype awaiting bench tests.** Test one board before finishing the batch. Fit U2, leave R19 empty and keep JP4 open until you test PTT off-radio.
+**Prototype awaiting bench tests.** Fit U2, leave R19 empty and keep JP4 (PTT EN) open until the off-radio test.
 
 ## Order files
 
-| Step | Download |
-|---|---|
-| 1. Fabricate the PCB | [Gerbers ZIP](order/A5-Gain-Gerbers.zip) |
-| 2. Assemble the top side | [BOM](order/A5-Gain-BOM.csv) and [placement file](order/A5-Gain-CPL.csv) |
-| 3. Buy the hand-soldered parts | [LCSC import for five boards](order/A5-LCSC-5.csv) |
+On GitHub, choose **Code → Download ZIP**. Extract the project and open `order/`. Leave the Gerbers ZIP intact.
 
-**[Download the complete KiCad source](A5-Gain-Source.zip)** and open `hardware/Radio.kicad_pro` after extracting it. The ZIP also includes the schematic PDF, footprints, build guides, Dire Wolf configuration, verification tools and licenses.
+| Step | Files | Check |
+|---|---|---|
+| PCB | [Gerbers](order/A5-Gain-Gerbers.zip) | 90 × 73 mm, two layers |
+| JLCPCB Economic assembly | [BOM](order/A5-Gain-BOM.csv) and [CPL](order/A5-Gain-CPL.csv) | Top only, 24 part types, 43 placements per board |
+| Hand assembly | [LCSC import](order/A5-LCSC-5.csv) | Five boards, including pack minimums |
 
-![A5 Gain component side with USB-B on the left and Mini-DIN on the right](docs/Top.png)
+**[KiCad source ZIP](A5-Gain-Source.zip)** · Open `hardware/Radio.kicad_pro` after extraction. See `docs/` for the schematic and Dire Wolf example, `tools/` for rebuild instructions.
 
 ## Build guide
 
@@ -37,11 +37,11 @@ The [LCSC import](order/A5-LCSC-5.csv) covers five boards, including pack minimu
 | JP1–JP4 · 40-pin header strip | 9 pins | 5 | [C2977586](https://www.lcsc.com/product-detail/C2977586.html) | [Breakaway headers](https://www.amazon.com/s?k=2.54mm+40+pin+single+row+straight+male+breakaway+header&tag=ki5qhc00-20) |
 | Jumper caps, M254D-02-065-B | 4 | 50 | [C2998928](https://www.lcsc.com/product-detail/C2998928.html) | [Jumper caps](https://www.amazon.com/s?k=2.54mm+2+pin+jumper+caps+shunts&tag=ki5qhc00-20) |
 
-Use right-angle sockets and top-adjust trimmers. Headers and shunts are 2.54 mm pitch. Cut three two-pin sections and one three-pin section per board.
+Use right-angle sockets, top-adjust trimmers and 2.54 mm shunts.
 
 ### Cables and tools
 
-Supply your own cables. Reuse a USB-B printer data cable or choose [USB-A to USB-B](https://www.amazon.com/s?k=USB+A+to+USB+B+printer+data+cable&tag=ki5qhc00-20) or [USB-C to USB-B](https://www.amazon.com/s?k=USB+C+to+USB+B+printer+data+cable&tag=ki5qhc00-20). Check the radio pinout below before making a harness.
+Supply your own cables. Reuse a USB-B printer data cable or choose [USB-A to USB-B](https://www.amazon.com/s?k=USB+A+to+USB+B+printer+data+cable&tag=ki5qhc00-20) or [USB-C to USB-B](https://www.amazon.com/s?k=USB+C+to+USB+B+printer+data+cable&tag=ki5qhc00-20). Check the radio pinout before making a harness.
 
 For assembly, use a [temperature-controlled soldering iron](https://www.amazon.com/s?k=temperature+controlled+soldering+iron&tag=ki5qhc00-20), solder, flux, cutters and a [multimeter with continuity mode](https://www.amazon.com/s?k=digital+multimeter+continuity+buzzer&tag=ki5qhc00-20). Check fit with both plugs attached before buying an [insulating project box](https://www.amazon.com/s?k=ABS+electronics+project+box&tag=ki5qhc00-20).
 
@@ -52,9 +52,9 @@ For assembly, use a [temperature-controlled soldering iron](https://www.amazon.c
 
 ### Order and inspect
 
-Upload the [Gerbers ZIP](order/A5-Gain-Gerbers.zip) intact. Use 90 × 73 mm, two-layer FR-4, 1.6 mm thickness, 1 oz copper and lead-free HASL. Confirm the shop supports U1’s 0.5 mm pitch.
+Use 90 × 73 mm, two-layer FR-4, 1.6 mm thickness, 1 oz copper and lead-free HASL. Confirm the shop supports U1’s 0.5 mm pitch.
 
-For JLCPCB Economic assembly, select the top side and upload the [BOM](order/A5-Gain-BOM.csv) and [CPL](order/A5-Gain-CPL.csv). Expect 24 part types and 43 placements. Check the preview with both sockets at the top. **The CPL already includes the rotations below.** Verify them again if you change parts or assemblers.
+In the JLCPCB preview, put the USB and Mini-DIN footprints at the top. **The CPL already includes the rotations below.** Verify them again if you change parts or assemblers.
 
 | Part | CPL | Top view |
 |---|---:|---|
@@ -74,15 +74,15 @@ Dry-fit one board before soldering a batch.
 
 1. Face J1 and J2 toward the same edge. Solder both USB shield stakes and all three Mini-DIN tabs. The USB shell connects to G. Keep the Mini-DIN shell isolated from it.
 2. Fit the 10 kΩ trimmers at RV1 (RX) and RV2 (TX). Check that the center wiper lead fits freely. Start with the resistance from the wiper to the right-hand ground pad near zero.
-3. Cut the 2.54 mm header into three pairs and one triple. Solder the short ends into JP1–JP4. Leave J3, J4 and J5 empty for standard wiring. **J4 bypasses the PTT interlock.**
-4. Use an insulating case and nylon M3 hardware. At H2, keep the screw head or washer at most 6 mm wide to clear J2. Check plug clearance before tightening.
+3. Cut the 2.54 mm header into three pairs and one triple. Solder the short ends into JP1–JP4. Leave J3 (BTL RX), J4 (KEY/RG) and J5 empty for standard wiring. **Shorting KEY to RG keys the radio even with JP4 removed.**
+4. Use an insulating case and nylon M3 hardware. At the upper-right mounting hole beside J2, keep the screw head or washer at most 6 mm wide. Check plug clearance before tightening.
 
 | Jumper | Start | Function |
 |---|---|---|
 | JP1 | Closed for common-return RX | Connects RX return to RG. Open for a floating speaker pair. |
 | JP2 | Closed | Unity TX gain. Open for about 2× AC gain if needed. |
-| JP3 | Open | Fit one shunt after checking the radio input. 1–2 selects DATA, 2–3 selects MIC (about 40 dB attenuation unloaded). |
-| JP4 | Open | Enables USB keying when fitted. Install last after the off-radio test. |
+| JP3 | Open | Fit one shunt after checking the radio input. DATA–TX (1–2) for data level or TX–MIC (2–3) for mic level. |
+| JP4 (PTT EN) | Open | Enables USB keying. Fit only for the isolated test below, then remove until ready to transmit. |
 
 </details>
 
@@ -99,29 +99,39 @@ J2 is a six-pin Mini-DIN. J5 duplicates its contacts. Use one connection at a ti
 | 5 | RX audio from radio | 17 (AFO) |
 | 4, 6 | Unused | Leave open |
 
-**Kenwood TK-790.** Use male plugs at both ends. Back up the radio configuration, program AI1 for active-low External PTT and set a short transmit timeout. Close JP1. Check the [service manual](https://www.repeater-builder.com/kenwood/pdfs/tk-790-svc-man-2001.pdf) and the actual board before setting JP3. R641 fitted and R640 absent selects DATA. The reverse selects MIC. Never feed data level into a mic input.
+**Kenwood TK-790.** Check the radio split first. 144.390 MHz is below the K split’s 148 MHz lower limit. Use male plugs at both ends. Back up the radio settings, program AI1 for active-low External PTT and set a short transmit timeout. Close JP1. Verify the [DB25 pinout](https://www.repeater-builder.com/kenwood/pdfs/tk-790-svc-man-2001.pdf#page=76) and [input selection](https://www.repeater-builder.com/kenwood/pdfs/tk-790-svc-man-2001.pdf#page=20). R641 alone selects DATA. R640 alone selects MIC. Never feed data level into a mic input.
 
 **Floating speaker outputs, including the proposed TH-9800 harness.** Open JP1. Use both J3 pins for the two speaker wires with appropriate external attenuation. Leave J2 and J5 pin 5 unused. Never ground either speaker wire. Verify the radio’s mic and PTT wiring separately. This harness is untested.
 
 </details>
 
 <details>
-<summary><strong>First power and testing</strong></summary>
+<summary><strong>First power, Dire Wolf setup and PTT test</strong></summary>
 
-- [ ] With cables removed, check for a USB supply short, winding continuity and no DC continuity between G and RG. Recheck isolation after mounting and cabling.
-- [ ] Disconnect the radio and remove JP4. Use current-limited USB power. Check 5 V, C1 near 1.8 V, C2 near 3.3 V and C3 pad 1 near 3.6 V relative to G. U2 output should sit near half its supply.
-- [ ] Confirm USB audio capture, playback and CM108B HID after startup and reconnect. Set the ALSA card and your callsign in a copy of `docs/tk790.conf` from the source ZIP. Disable mic boost, automatic gain and loopback. Decode known packets before enabling transmit.
-- [ ] Test PTT off-radio. Connect an isolated 3 V battery’s negative terminal to J5 pin 2 and positive through 10 kΩ to pin 3. Fit JP4. Pin 3 should be high at idle and near zero when keyed. Verify release on unkey and USB disconnect, no startup keying and no keying with JP4 removed. Remove the battery circuit.
-- [ ] Check both audio paths at 1200 and 2200 Hz under representative loads. Adjust for clean tones without clipping or hum. Verify PTT under the intended radio load.
-- [ ] Verify the radio’s frequency range and lock. **144.390 MHz is below the TK-790 K split’s 148 MHz lower limit.** Use a rated 50 Ω dummy load, low power and a short timeout. Check deviation, spurious output, PTT release and independent decode before antenna use.
-- [ ] Record the radio, jumper settings and results. Repeat on a second board before ordering a larger batch.
+**Power.** Unplug all cables. Check for a USB supply short, continuity through each winding and no DC continuity between G and RG. Repeat after mounting. Leave JP3 and JP4 open. Apply current-limited USB power. Check 5 V, C1 near 1.8 V, C2 near 3.3 V and C3 pad 1 near 3.6 V relative to G. U2 pin 1 should sit near half its supply.
+
+**Receive on Linux or Raspberry Pi**
+
+1. From the extracted `A5-Gain` folder, run `arecord -l` and `aplay -l` to find the USB card. Copy `docs/tk790.conf` to `rx.conf`.
+2. Edit `rx.conf`. Set your callsign and `ADEVICE` (for example, `plughw:2,0` for card 2, device 0). Leave PTT disabled. Turn off mic boost, automatic gain and loopback.
+3. Run `direwolf -c rx.conf`. Feed known packets into RX and raise RV1 from minimum until packets decode cleanly.
+
+**PTT test with the radio disconnected**
+
+1. Stop Dire Wolf. Connect an isolated 3 V battery’s negative terminal to J5 pin 2 and positive through 10 kΩ to pin 3. Fit JP4.
+2. Run `cm108` on Linux to find this board’s HID path. Substitute that path in `cm108 /dev/hidrawN 3`. D3 indicates the command. Measure J5 pin 3 relative to pin 2 to confirm it alternates between high at idle and near zero when keyed.
+3. Verify release on USB disconnect, no startup keying and no keying with JP4 removed. Stop the test and remove JP4 and the battery.
+
+**Transmit.** Check both audio paths at 1200 and 2200 Hz under representative loads. Start RV2 at minimum. Set JP3 for the radio input. Use a rated 50 Ω dummy load, low power and a short timeout. Verify the actual PTT load, enable `PTT CM108` in your copy and fit JP4 last. Raise RV2 while measuring deviation. Verify frequency lock, clean tones, spurious output, release and independent decode before antenna use.
 
 </details>
 
+[<img src="docs/Top.png" width="480" alt="A5 Gain board viewed from above, USB-B at upper left and Mini-DIN at upper right">](docs/Top.png)
+
 ## Open source
 
-You can build, modify and sell A5 Gain under the following share-alike licenses. Keep the notices and provide the matching source when distributing hardware.
+You can build, modify and sell A5 Gain. Retain notices and share the matching source.
 
 [Hardware · CERN-OHL-S-2.0](https://spdx.org/licenses/CERN-OHL-S-2.0.html) · [Software · GPL-3.0-or-later](https://spdx.org/licenses/GPL-3.0-or-later.html) · [Documentation · CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
-Copyright 2026 KI5QHC contributors. See `LICENSE.md` in the [source ZIP](A5-Gain-Source.zip) for full notices, third-party credits and license texts.
+© 2026 KI5QHC contributors. Full terms and credits are in the [source ZIP](A5-Gain-Source.zip) under `LICENSE.md` and `LICENSES/`.
